@@ -18,7 +18,7 @@ export default function FlowingNavbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     // Native IntersectionObserver for active section tracking — eliminates forced synchronous reflows
-    const sections = ['about-me', 'skills', 'radar', 'projects', 'contact'];
+    const sections = ['about-me', 'skills', 'projects', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -54,21 +54,21 @@ export default function FlowingNavbar() {
 
   return (
     <>
-      {/* Floating Header matching the VYRO inspiration aesthetic */}
+      {/* Floating Header with solid high-contrast dark-glass navigation */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 px-4 sm:px-8 md:px-12 flex items-center justify-between h-16 md:h-20 ${
           isScrolled
-            ? 'bg-[#050508]/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+            ? 'bg-[#050508]/95 backdrop-blur-2xl border-b border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.7)]'
             : 'bg-transparent'
         }`}
       >
-        {/* Brand Logo (Left — matching the VYRO minimalist emblem + typography) */}
+        {/* Brand Logo (Left — clean modern typography with normal letter spacing) */}
         <a
           href="#about-me"
-          className="flex items-center gap-2.5 shrink-0 group select-none"
+          className="flex items-center gap-3 shrink-0 group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded-full"
         >
           {/* Minimalist Geometric Monogram */}
-          <div className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center group-hover:border-indigo-400/50 transition-all duration-300 shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+          <div className="w-9 h-9 rounded-full bg-white/[0.08] border border-white/20 flex items-center justify-center group-hover:border-indigo-400/80 group-hover:bg-indigo-500/10 transition-all duration-300 shadow-[0_0_20px_rgba(99,102,241,0.25)]">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -77,21 +77,21 @@ export default function FlowingNavbar() {
               <path
                 d="M4 6L11 12L4 18M20 6L13 12L20 18"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-extrabold tracking-[0.2em] text-white uppercase font-sans">
-              DIVYESH
+            <span className="text-base sm:text-lg font-bold tracking-tight text-white font-sans group-hover:text-indigo-200 transition-colors">
+              DIVYESH SONI
             </span>
           </div>
         </a>
 
-        {/* Center Desktop Navigation: Sleek Floating Pill Capsule */}
-        <nav className="hidden md:flex items-center gap-1 px-2 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
+        {/* Center Desktop Navigation: Solid High-Contrast Glass Pill */}
+        <nav className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0a0816]/90 border border-white/20 backdrop-blur-2xl shadow-[0_10px_35px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)]">
           {NavLinks.map((link) => {
             const sectionId = link.href.replace('#', '');
             const isActive = activeSection === sectionId;
@@ -99,10 +99,10 @@ export default function FlowingNavbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`relative px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-300 select-none ${
+                className={`relative px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                   isActive
-                    ? 'bg-black text-white font-semibold border border-white/20 shadow-[0_2px_12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] scale-[1.02]'
-                    : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                    ? 'bg-white text-black font-bold shadow-[0_2px_12px_rgba(255,255,255,0.3)] scale-[1.02]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {link.name}
@@ -111,25 +111,25 @@ export default function FlowingNavbar() {
           })}
         </nav>
 
-        {/* Right CTA & Socials: Pill Button Design */}
+        {/* Right CTA & Socials: High-Contrast Pill Buttons */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* GitHub Pill Icon - hidden on smallest mobile screens to prevent header wrapping */}
+          {/* GitHub Pill Icon */}
           <a
             href="https://github.com/Divyezh"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 hover:text-white transition-all shadow-sm"
+            className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-[#0c0a1a]/85 hover:bg-white/15 text-slate-100 hover:text-white transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             aria-label="GitHub Profile"
           >
             <FaGithub className="w-4 h-4" />
           </a>
 
-          {/* LinkedIn Pill Icon - hidden on smallest mobile screens to prevent header wrapping */}
+          {/* LinkedIn Pill Icon */}
           <a
             href="https://www.linkedin.com/in/divyesh-soni-60a5bb2a6/"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 hover:text-white transition-all shadow-sm"
+            className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full border border-white/20 bg-[#0c0a1a]/85 hover:bg-white/15 text-slate-100 hover:text-white transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             aria-label="LinkedIn Profile"
           >
             <FaLinkedin className="w-4 h-4" />
@@ -140,28 +140,28 @@ export default function FlowingNavbar() {
             href="/Divyesh.pdf"
             download="Divyesh_Soni_Resume.pdf"
             target="_blank"
-            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-slate-200 bg-white/[0.04] border border-white/15 hover:bg-white/[0.1] hover:text-white hover:border-white/30 transition-all shadow-sm"
+            className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-slate-100 bg-[#0c0a1a]/85 border border-white/20 hover:bg-white/15 hover:text-white hover:border-white/40 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
           >
-            <Download className="w-3.5 h-3.5 text-indigo-400" />
+            <Download className="w-4 h-4 text-indigo-400" />
             <span>Resume</span>
           </a>
 
           {/* Primary Pill Action CTA Button */}
           <a
             href="#contact"
-            className="hidden xs:inline-flex sm:inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-bold text-white bg-black/90 hover:bg-white hover:text-black border border-white/20 hover:border-white transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] hover:scale-105 active:scale-95 group"
+            className="hidden xs:inline-flex sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-indigo-600/90 hover:bg-indigo-500 border border-indigo-400/40 hover:border-indigo-300 transition-all duration-300 shadow-[0_4px_24px_rgba(99,102,241,0.5),inset_0_1px_0_rgba(255,255,255,0.3)] hover:scale-[1.03] active:scale-95 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400 group-hover:text-black transition-colors" />
+            <Sparkles className="w-3.5 h-3.5 text-white group-hover:rotate-12 transition-transform" />
             <span>Connect</span>
           </a>
 
           {/* Mobile Hamburger Pill */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/[0.05] text-white hover:bg-white/10 transition-colors"
+            className="md:hidden flex items-center justify-center w-10 h-10 rounded-full border border-white/20 bg-[#0a0816]/90 text-white hover:bg-white/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             aria-label="Toggle Navigation Menu"
           >
-            {isOpen ? <X className="w-4 h-4 text-indigo-400" /> : <Menu className="w-4 h-4 text-indigo-400" />}
+            {isOpen ? <X className="w-5 h-5 text-indigo-300" /> : <Menu className="w-5 h-5 text-indigo-300" />}
           </button>
         </div>
       </header>

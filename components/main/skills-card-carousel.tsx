@@ -23,7 +23,6 @@ export interface SkillCardData {
   name: string
   versionTag: string
   category: 'Frontend' | 'Backend' | 'AI & LLM' | 'DevOps'
-  categoryCode: string
   role: string
   level: 'Expert' | 'Advanced' | 'Intermediate'
   icon: string
@@ -34,16 +33,14 @@ export interface SkillCardData {
   chips: string[]
   stats: string
   metricLabel: string
-  serialNo: string
 }
 
 export const SKILL_CARDS: SkillCardData[] = [
   {
     id: 'nextjs',
-    name: 'Next.js 14',
-    versionTag: 'v14.2 // APP ROUTER',
+    name: 'Next.js 16',
+    versionTag: 'v16.0 // TURBOPACK',
     category: 'Frontend',
-    categoryCode: 'SYS.01 // CORE',
     role: 'Full-Stack React Architecture',
     level: 'Advanced',
     icon: '/assets/next-js-svgrepo-com.svg',
@@ -53,15 +50,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(255, 255, 255, 0.22)',
     chips: ['App Router', 'Server Actions', 'SSR / Edge'],
     stats: 'SUB-SECOND LCP',
-    metricLabel: 'PERFORMANCE',
-    serialNo: 'DVS-NXT-01'
+    metricLabel: 'PERFORMANCE'
   },
   {
     id: 'react',
     name: 'React.js',
     versionTag: 'v19.0 // CONCURRENT',
     category: 'Frontend',
-    categoryCode: 'FE.02 // CLIENT',
     role: 'Component Architecture & Reactive State',
     level: 'Expert',
     icon: '/assets/react-svgrepo-com.svg',
@@ -71,15 +66,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(0, 216, 254, 0.3)',
     chips: ['Concurrent Mode', 'Custom Hooks', 'Virtual DOM'],
     stats: '60 FPS FLUID',
-    metricLabel: 'RUN-TIME',
-    serialNo: 'DVS-RCT-02'
+    metricLabel: 'RUN-TIME'
   },
   {
     id: 'claude',
     name: 'Claude 3.7',
     versionTag: 'ANTHROPIC // AGENTIC',
     category: 'AI & LLM',
-    categoryCode: 'AI.03 // COGNITIVE',
     role: 'Reasoning Pipelines & Streaming SSE',
     level: 'Advanced',
     icon: '/assets/claude-ai-icon.svg',
@@ -89,15 +82,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(249, 115, 22, 0.32)',
     chips: ['Prompt Chaining', 'Tool-Use Calls', 'Real-Time SSE'],
     stats: '45% LATENCY CUT',
-    metricLabel: 'STREAM ENGINE',
-    serialNo: 'DVS-CLD-03'
+    metricLabel: 'STREAM ENGINE'
   },
   {
     id: 'typescript',
     name: 'TypeScript',
     versionTag: 'v5.5 // STRICT MODE',
     category: 'Frontend',
-    categoryCode: 'SYS.04 // TYPE-SAFE',
     role: 'Strict Static Typing & Data Contracts',
     level: 'Advanced',
     icon: '/assets/typescript-svgrepo-com.svg',
@@ -107,15 +98,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(96, 165, 250, 0.3)',
     chips: ['Strict Generics', 'Zod Schemas', 'Utility Types'],
     stats: '100% TYPE SAFE',
-    metricLabel: 'INTEGRITY',
-    serialNo: 'DVS-TS-04'
+    metricLabel: 'INTEGRITY'
   },
   {
     id: 'nodejs',
     name: 'Node.js',
     versionTag: 'v20 LTS // EVENT LOOP',
     category: 'Backend',
-    categoryCode: 'BE.05 // RUNTIME',
     role: 'High-Throughput Microservice Runtimes',
     level: 'Advanced',
     icon: '/assets/node-js-icon.svg',
@@ -125,15 +114,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(74, 222, 128, 0.3)',
     chips: ['Event Loop', 'V8 Engine', 'REST & Sockets'],
     stats: '10K+ RPS',
-    metricLabel: 'THROUGHPUT',
-    serialNo: 'DVS-ND-05'
+    metricLabel: 'THROUGHPUT'
   },
   {
     id: 'openai',
     name: 'OpenAI API',
     versionTag: 'GPT-4o // EMBEDDINGS',
     category: 'AI & LLM',
-    categoryCode: 'AI.06 // MODELS',
     role: 'Cognitive Vector RAG & Function Calling',
     level: 'Advanced',
     icon: '/assets/openai-icon.svg',
@@ -143,15 +130,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(52, 211, 153, 0.3)',
     chips: ['Function Calling', 'Vector RAG', 'Token Pipelines'],
     stats: 'SEMANTIC ACCURACY',
-    metricLabel: 'INFERENCE',
-    serialNo: 'DVS-OAI-06'
+    metricLabel: 'INFERENCE'
   },
   {
     id: 'tailwind',
     name: 'Tailwind CSS',
     versionTag: 'v3 / v4 // JIT ENGINE',
     category: 'Frontend',
-    categoryCode: 'FE.07 // STYLING',
     role: 'Responsive Tokens & Dynamic Micro-Interactions',
     level: 'Expert',
     icon: '/assets/tailwind-css-svgrepo-com.svg',
@@ -161,15 +146,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(56, 189, 248, 0.3)',
     chips: ['Design Tokens', 'Fluid Typography', 'Custom Utility'],
     stats: '0 RUNTIME CSS',
-    metricLabel: 'FOOTPRINT',
-    serialNo: 'DVS-TW-07'
+    metricLabel: 'FOOTPRINT'
   },
   {
     id: 'postgresql',
     name: 'PostgreSQL',
     versionTag: 'v16 // ACID ENGINE',
     category: 'Backend',
-    categoryCode: 'DB.08 // STORAGE',
     role: 'Relational Schemas & High-Volume Persistence',
     level: 'Advanced',
     icon: '/assets/postgresql-logo-svgrepo-com.svg',
@@ -179,15 +162,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(56, 189, 248, 0.3)',
     chips: ['B-Tree Indexing', 'ACID Protocol', 'Complex Joins'],
     stats: 'STRICT ACID',
-    metricLabel: 'RELIABILITY',
-    serialNo: 'DVS-PG-08'
+    metricLabel: 'RELIABILITY'
   },
   {
     id: 'docker',
     name: 'Docker',
     versionTag: 'OCI // COMPOSE',
     category: 'DevOps',
-    categoryCode: 'OPS.09 // CLOUD',
     role: 'Containerized Microservices & Multi-Stage Builds',
     level: 'Intermediate',
     icon: '/assets/docker-icon.svg',
@@ -197,15 +178,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(56, 189, 248, 0.3)',
     chips: ['Multi-Stage', 'Docker Compose', 'CI Workflows'],
     stats: 'PORTABLE DEPLOY',
-    metricLabel: 'INFRA',
-    serialNo: 'DVS-DKR-09'
+    metricLabel: 'INFRA'
   },
   {
     id: 'prisma',
     name: 'Prisma ORM',
     versionTag: 'v5 // SCHEMA FIRST',
     category: 'Backend',
-    categoryCode: 'DB.10 // ORM',
     role: 'Declarative Schemas & Type-Safe Queries',
     level: 'Advanced',
     icon: '/assets/prisma-icon.svg',
@@ -215,15 +194,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(129, 140, 248, 0.3)',
     chips: ['Type-Safe CRUD', 'Auto Migrations', 'Relation Filters'],
     stats: 'ZERO TYPO BUGS',
-    metricLabel: 'DATA LAYER',
-    serialNo: 'DVS-PRS-10'
+    metricLabel: 'DATA LAYER'
   },
   {
     id: 'framer',
     name: 'Framer Motion',
     versionTag: '60FPS // SPRINGS',
     category: 'Frontend',
-    categoryCode: 'FE.11 // MOTION',
     role: 'Physics-Based Choreography & Scroll Physics',
     level: 'Advanced',
     icon: '/assets/framer-black-icon.svg',
@@ -233,15 +210,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(251, 113, 133, 0.3)',
     chips: ['Physics Springs', 'Layout Morph', 'GPU Accelerated'],
     stats: 'HARDWARE ACCEL',
-    metricLabel: 'MOTION CHOREO',
-    serialNo: 'DVS-FRM-11'
+    metricLabel: 'MOTION CHOREO'
   },
   {
     id: 'javascript',
     name: 'JavaScript',
     versionTag: 'ES2024+ // ASYNC',
     category: 'Frontend',
-    categoryCode: 'SYS.12 // RUNTIME',
     role: 'Modern Asynchronous JavaScript & Event Engines',
     level: 'Expert',
     icon: '/assets/javascript-programming-language-icon.svg',
@@ -251,15 +226,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(251, 191, 36, 0.3)',
     chips: ['Closures & Scopes', 'Async / Await', 'Prototypes'],
     stats: 'ECMA ENGINE',
-    metricLabel: 'FOUNDATION',
-    serialNo: 'DVS-JS-12'
+    metricLabel: 'FOUNDATION'
   },
   {
     id: 'mongodb',
     name: 'MongoDB',
     versionTag: 'v7 // DOCUMENT BSON',
     category: 'Backend',
-    categoryCode: 'DB.13 // NOSQL',
     role: 'Document Stores & Aggregation Pipelines',
     level: 'Intermediate',
     icon: '/assets/mongodb-icon.svg',
@@ -269,15 +242,13 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(52, 211, 153, 0.3)',
     chips: ['Pipelines', 'BSON Documents', 'Indexing'],
     stats: 'DYNAMIC SCHEMA',
-    metricLabel: 'NOSQL SCALE',
-    serialNo: 'DVS-MDB-13'
+    metricLabel: 'NOSQL SCALE'
   },
   {
     id: 'git',
     name: 'Git & GitHub',
     versionTag: 'VCS // CI/CD ACTIONS',
     category: 'DevOps',
-    categoryCode: 'OPS.14 // VERSION',
     role: 'Distributed Version Control & Automation',
     level: 'Advanced',
     icon: '/assets/git-icon.svg',
@@ -287,8 +258,7 @@ export const SKILL_CARDS: SkillCardData[] = [
     borderColor: 'rgba(251, 113, 133, 0.3)',
     chips: ['Branch Strategies', 'GitHub Actions', 'Code Audits'],
     stats: 'ZERO DRIFT',
-    metricLabel: 'VERSION TREE',
-    serialNo: 'DVS-GIT-14'
+    metricLabel: 'VERSION TREE'
   }
 ]
 
@@ -443,17 +413,17 @@ export default function SkillsCardCarousel() {
           const maxDistance = isMobileViewport ? Math.max(containerWidth * 0.44, 250) : Math.max(containerWidth * 0.48, 500)
           const u = Math.max(-1.5, Math.min(1.5, dx / maxDistance))
 
-          // Convex Arc & Fanning transformation (matching the user's reference image!)
+          // Convex Arc & Fanning transformation
           // rotZ fans the cards like a hand of cards / roulette
-          const rotZ = u * (isMobileViewport ? 9 : 13)
-          // transY creates the arch: highest in the center (u=0), sloping down at the sides (u^2)
-          const transY = Math.pow(Math.abs(u), 1.7) * (isMobileViewport ? 26 : 36)
+          const rotZ = u * (isMobileViewport ? 7 : 10)
+          // transY lifts cards up (-36px) and softens downward drop so cards and card text stay completely visible on all screens
+          const transY = Math.pow(Math.abs(u), 1.5) * (isMobileViewport ? 12 : 16) - 36
           // rotY adds subtle 3D cylindrical perspective curvature
-          const rotY = -u * (isMobileViewport ? 10 : 14)
-          // scale emphasizes the active centerpiece card
-          const scale = Math.max(isMobileViewport ? 0.88 : 0.86, 1 - Math.pow(u, 2) * (isMobileViewport ? 0.1 : 0.08))
+          const rotY = -u * (isMobileViewport ? 8 : 11)
+          // scale emphasizes the active centerpiece card with proud pop
+          const scale = Math.max(isMobileViewport ? 0.90 : 0.88, 1.05 - Math.pow(u, 2) * (isMobileViewport ? 0.08 : 0.06))
           // opacity dims cards only at the far edges
-          const opacity = Math.max(0.18, 1 - Math.pow(Math.abs(u), 3) * 0.45)
+          const opacity = Math.max(0.2, 1 - Math.pow(Math.abs(u), 3) * 0.45)
           const zIndex = Math.round(100 - Math.abs(u) * 20)
 
           card.style.transform = `translate3d(${x}px, ${transY}px, 0px) rotateZ(${rotZ}deg) rotateY(${rotY}deg) scale(${scale})`
@@ -594,7 +564,7 @@ export default function SkillsCardCarousel() {
         onPointerCancel={handlePointerUp}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full h-[475px] sm:h-[550px] overflow-hidden cursor-grab active:cursor-grabbing flex items-center justify-center touch-pan-y"
+        className="relative w-full h-[560px] sm:h-[620px] md:h-[660px] overflow-hidden cursor-grab active:cursor-grabbing flex items-center justify-center touch-pan-y"
         style={{ perspective: '1200px', touchAction: 'pan-y' }}
       >
         {/* Soft edge blur vignettes to ensure seamless infinite right-to-left entry/exit */}
@@ -666,16 +636,16 @@ export default function SkillsCardCarousel() {
               <div
                 key={card.id}
                 data-index={index}
-                className="skill-card-node absolute top-1/2 -translate-y-1/2 will-change-transform pointer-events-auto transition-filter duration-300"
+                className="skill-card-node absolute top-[36%] sm:top-[34%] -translate-y-1/2 will-change-transform pointer-events-auto transition-filter duration-300"
                 style={{
                   width: `${isMobile ? 250 : cardWidth}px`,
-                  height: isMobile ? '375px' : '400px',
+                  height: isMobile ? '380px' : '405px',
                   filter: isHighlighted ? 'none' : 'grayscale(80%) opacity(0.35)'
                 }}
               >
                 {/* ─── THE CARD SURFACE ─── */}
                 <div
-                  className="relative w-full h-full rounded-[28px] overflow-hidden flex flex-col justify-between p-5 transition-shadow duration-300 group"
+                  className="relative w-full h-full rounded-[26px] overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-shadow duration-300 group"
                   style={{
                     background: card.bgGradient,
                     border: `1px solid ${isActiveCard ? card.borderColor : 'rgba(255,255,255,0.12)'}`,
@@ -685,28 +655,25 @@ export default function SkillsCardCarousel() {
                   }}
                 >
                   {/* Specular glass highlight on top rim */}
-                  <div className="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none" />
+                  <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none" />
 
                   {/* Corner crosshair accents for high-tech collectible feel */}
-                  <span className="absolute top-3 left-3 text-[10px] font-mono text-white/20 select-none">+</span>
-                  <span className="absolute top-3 right-3 text-[10px] font-mono text-white/20 select-none">+</span>
-                  <span className="absolute bottom-3 left-3 text-[10px] font-mono text-white/20 select-none">+</span>
-                  <span className="absolute bottom-3 right-3 text-[10px] font-mono text-white/20 select-none">+</span>
+                  <span className="absolute top-2.5 left-2.5 text-[9px] font-mono text-white/20 select-none">+</span>
+                  <span className="absolute top-2.5 right-2.5 text-[9px] font-mono text-white/20 select-none">+</span>
+                  <span className="absolute bottom-2.5 left-2.5 text-[9px] font-mono text-white/20 select-none">+</span>
+                  <span className="absolute bottom-2.5 right-2.5 text-[9px] font-mono text-white/20 select-none">+</span>
 
-                  {/* ─── CARD HEADER ─── */}
+                  {/* ─── CARD HEADER (Clean Category & Status Badges, Zero DVS / SYS text) ─── */}
                   <div className="relative z-10 flex items-center justify-between">
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-mono text-white/60 tracking-wider font-semibold">
-                        {card.categoryCode}
-                      </span>
-                      <span className="text-[11px] font-mono font-medium text-white/90">
-                        {card.serialNo}
+                    <div className="flex items-center">
+                      <span className="text-[11px] font-mono font-semibold tracking-wider uppercase text-indigo-300 bg-white/[0.08] border border-white/15 px-3 py-0.5 rounded-full shadow-sm">
+                        {card.category}
                       </span>
                     </div>
 
                     {/* Level / Status badge */}
                     <div
-                      className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider flex items-center gap-1.5 border"
+                      className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider flex items-center gap-1.5 border"
                       style={{
                         backgroundColor: 'rgba(0,0,0,0.4)',
                         borderColor: card.borderColor,
@@ -721,11 +688,11 @@ export default function SkillsCardCarousel() {
                     </div>
                   </div>
 
-                  {/* ─── CARD CENTERPIECE: GIANT LOGO SYMBOL WITH MATCHED COLOR GLOW ─── */}
-                  <div className="relative z-10 flex flex-col items-center justify-center my-auto py-2">
-                    {/* Concentric decorative ring behind symbol (tarot / crest motif from screenshot) */}
+                  {/* ─── CARD CENTERPIECE: LOGO SYMBOL WITH MATCHED COLOR GLOW ─── */}
+                  <div className="relative z-10 flex flex-col items-center justify-center my-auto py-1">
+                    {/* Concentric decorative ring behind symbol */}
                     <div
-                      className="relative w-36 h-36 flex items-center justify-center rounded-full border transition-transform duration-500 group-hover:scale-105"
+                      className="relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center rounded-full border transition-transform duration-500 group-hover:scale-105"
                       style={{
                         borderColor: `${card.borderColor}`,
                         backgroundColor: 'rgba(0,0,0,0.25)'
@@ -737,44 +704,44 @@ export default function SkillsCardCarousel() {
                         style={{ borderColor: card.brandColor }}
                       />
 
-                      {/* Brand-matched multi-layer radiant glow */}
+                      {/* Brand-matched radiant glow */}
                       <div
-                        className="absolute inset-0 rounded-full blur-[28px] opacity-70 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                        className="absolute inset-0 rounded-full blur-[24px] opacity-70 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                         style={{ backgroundColor: card.glowColor }}
                       />
 
-                      {/* The Big Brand Logo Symbol */}
-                      <div className="relative w-20 h-20 sm:w-22 sm:h-22 flex items-center justify-center drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
+                      {/* Brand Logo Symbol */}
+                      <div className="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]">
                         <Image
                           src={card.icon}
                           alt={card.name}
-                          width={88}
-                          height={88}
-                          className="w-20 h-20 object-contain transition-transform duration-300 group-hover:scale-110"
+                          width={56}
+                          height={56}
+                          className="w-12 h-12 sm:w-14 sm:h-14 object-contain transition-transform duration-300 group-hover:scale-110"
                           priority={index < 4}
                         />
                       </div>
                     </div>
 
                     {/* Technical Metric Stamp below logo */}
-                    <div className="flex items-center gap-2 mt-3 px-2 py-0.5 rounded bg-black/40 border border-white/10 text-[9.5px] font-mono text-white/80">
-                      <Activity className="w-2.5 h-2.5 text-white/60" />
+                    <div className="flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full bg-black/50 border border-white/10 text-[9.5px] font-mono text-white/90">
+                      <Activity className="w-2.5 h-2.5 text-indigo-400" />
                       <span>{card.stats}</span>
                     </div>
                   </div>
 
-                  {/* ─── CARD FOOTER: NAME, ROLE & CHIPS ─── */}
-                  <div className="relative z-10 flex flex-col">
-                    <div className="flex items-baseline justify-between">
-                      <h4 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-none group-hover:text-white transition-colors">
+                  {/* ─── CARD FOOTER: NAME, ROLE & CHIPS (Full Visibility, No Cutoff) ─── */}
+                  <div className="relative z-10 flex flex-col mt-auto pt-2">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug group-hover:text-white transition-colors">
                         {card.name}
                       </h4>
-                      <span className="text-[10px] font-mono text-white/50">
+                      <span className="text-[10px] font-mono text-white/60 bg-white/[0.06] px-2 py-0.5 rounded">
                         {card.versionTag.split('//')[0].trim()}
                       </span>
                     </div>
 
-                    <p className="text-xs text-white/70 mt-1 mb-2.5 line-clamp-1 font-medium">
+                    <p className="text-xs sm:text-[13px] text-white/80 mt-1 mb-2.5 line-clamp-1 font-medium">
                       {card.role}
                     </p>
 
@@ -783,7 +750,7 @@ export default function SkillsCardCarousel() {
                       {card.chips.map(chip => (
                         <span
                           key={chip}
-                          className="px-2 py-0.5 rounded-md text-[9.5px] font-mono text-white/80 bg-white/[0.08] border border-white/[0.08] backdrop-blur-sm"
+                          className="px-2.5 py-0.5 rounded-md text-[9.5px] font-mono font-medium text-white/90 bg-white/[0.08] border border-white/[0.1] backdrop-blur-sm"
                         >
                           {chip}
                         </span>
@@ -791,8 +758,8 @@ export default function SkillsCardCarousel() {
                     </div>
 
                     {/* Bottom technical footer bar */}
-                    <div className="mt-3 pt-2 border-t border-white/[0.08] flex items-center justify-between text-[9px] font-mono text-white/40">
-                      <span>REV.2026 // DEPLOYED</span>
+                    <div className="mt-2.5 pt-2 border-t border-white/[0.1] flex items-center justify-between text-[9px] font-mono text-white/40">
+                      <span>REV.2026 // PRODUCTION</span>
                       <span className="tracking-widest">||| |||| || |</span>
                     </div>
                   </div>

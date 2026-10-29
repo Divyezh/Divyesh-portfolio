@@ -30,10 +30,10 @@ export default function CollaborateSection() {
     <section 
       ref={sectionRef}
       id="collaborate" 
-      className="relative w-full min-h-[650px] sm:min-h-screen bg-[#050508] text-white flex flex-col justify-between items-center overflow-hidden py-8 px-4 sm:px-8 select-none content-visibility-auto"
+      className="relative w-full min-h-[420px] sm:min-h-[520px] md:min-h-[600px] lg:min-h-screen bg-[#050508] text-white flex flex-col justify-between items-center overflow-hidden py-6 sm:py-8 px-3 sm:px-8 select-none content-visibility-auto"
     >
       {/* ── 3D X STAGE CONTAINER (UNIFIED COORDINATE SPACE FOR SVG & CENTER CIRCLE) ── */}
-      <div className="relative w-full max-w-7xl h-[440px] sm:h-[540px] md:h-[600px] my-auto flex items-center justify-center">
+      <div className="relative w-full max-w-7xl h-[360px] xs:h-[400px] sm:h-[500px] md:h-[600px] my-auto flex items-center justify-center">
 
         {/* 1. OUTER HUD FRAME BOX */}
         <div className="absolute inset-0 border border-indigo-500/25 pointer-events-none z-10 rounded-sm">

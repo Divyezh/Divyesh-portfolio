@@ -7,7 +7,7 @@ export const Socials = [
 
 // ─── SKILL DATA (marquee top row — headline skills) ────────
 export const Skill_data = [
-  { skill_name: "Next.js 14", Image: "/assets/next-js-svgrepo-com.svg", width: 80, height: 80 },
+  { skill_name: "Next.js 16", Image: "/assets/next-js-svgrepo-com.svg", width: 80, height: 80 },
   { skill_name: "React.js", Image: "/assets/react-svgrepo-com.svg", width: 80, height: 80 },
   { skill_name: "TypeScript", Image: "/assets/typescript-svgrepo-com.svg", width: 80, height: 80 },
   { skill_name: "Tailwind CSS", Image: "/assets/tailwind-css-svgrepo-com.svg", width: 80, height: 80 },
@@ -20,7 +20,7 @@ export const Skill_data = [
 // ─── FRONTEND SKILLS ──────────────────────────────────────
 export const Frontend_skill = [
   { skill_name: "React.js", Image: "/assets/react-svgrepo-com.svg", width: 80, height: 80, level: "Advanced" },
-  { skill_name: "Next.js 14", Image: "/assets/next-js-svgrepo-com.svg", width: 80, height: 80, level: "Advanced" },
+  { skill_name: "Next.js 16", Image: "/assets/next-js-svgrepo-com.svg", width: 80, height: 80, level: "Expert" },
   { skill_name: "TypeScript", Image: "/assets/typescript-svgrepo-com.svg", width: 80, height: 80, level: "Advanced" },
   { skill_name: "Tailwind CSS", Image: "/assets/tailwind-css-svgrepo-com.svg", width: 80, height: 80, level: "Expert" },
   { skill_name: "JavaScript", Image: "/assets/javascript-programming-language-icon.svg", width: 65, height: 65, level: "Advanced" },
@@ -153,7 +153,6 @@ export const NavLinks = [
   { name: "About", href: "#about-me" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "Radar", href: "#radar" },
   { name: "Contact", href: "#contact" },
 ];
 

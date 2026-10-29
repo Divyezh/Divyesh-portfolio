@@ -7,13 +7,13 @@ import SmoothScrollProvider from "@/components/sub/smooth-scroll-provider"
 const Skills = dynamic(() => import("@/components/main/skills"), {
   loading: () => <div className="min-h-[600px]" />,
 })
-const AiCareerRadar = dynamic(() => import("@/components/main/ai-career-radar"), {
-  loading: () => <div className="min-h-[600px]" />,
-})
 const CollaborateSection = dynamic(() => import("@/components/main/collaborate-section"), {
   loading: () => <div className="min-h-[500px]" />,
 })
 const Projects = dynamic(() => import("@/components/main/projects"), {
+  loading: () => <div className="min-h-[600px]" />,
+})
+const ContactSection = dynamic(() => import("@/components/main/contact-section"), {
   loading: () => <div className="min-h-[600px]" />,
 })
 const Footer = dynamic(() => import("@/components/main/footer"), {
@@ -28,9 +28,9 @@ export default function Home() {
         <div className="flex flex-col">
           <Hero />
           <Skills />
-          <AiCareerRadar />
           <CollaborateSection />
           <Projects />
+          <ContactSection />
           <Footer />
         </div>
       </main>

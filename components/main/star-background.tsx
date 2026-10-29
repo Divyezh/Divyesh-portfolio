@@ -1,165 +1,101 @@
 'use client'
 
-import React, { useRef, useEffect } from "react"
-import * as THREE from "three"
+import React, { useRef, useEffect } from 'react'
 
 export default function StarsCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (!canvasRef.current) return
+    const canvas = canvasRef.current
+    if (!canvas) return
 
-    // Skip Three.js entirely if user prefers reduced motion (saves GPU + battery)
+    const ctx = canvas.getContext('2d', { alpha: true })
+    if (!ctx) return
+
+    // Honor reduced motion
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (prefersReducedMotion) return
 
-    const isMobile =
-      typeof window !== 'undefined' &&
-      (window.innerWidth < 768 || navigator.maxTouchPoints > 0)
-
-    const isLowEnd =
-      typeof navigator !== 'undefined' &&
-      (navigator.hardwareConcurrency !== undefined && navigator.hardwareConcurrency < 4)
-
-    // Reduced star counts: lowEnd 700, mobile 1000, desktop 2800
-    const count = isLowEnd ? 700 : isMobile ? 1000 : 2800
-
-    const scene = new THREE.Scene()
-    scene.background = null
-
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000)
-    camera.position.z = 2
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasRef.current,
-      alpha: true,
-      antialias: false,
-      powerPreference: isMobile ? "low-power" : "high-performance",
-      precision: isLowEnd ? "lowp" : "mediump"
-    })
-
-    renderer.setSize(window.innerWidth, window.innerHeight)
-    // Clamp pixel ratio more aggressively on mobile (1.0 is fine for stars)
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5))
-
-    const starsGeometry = new THREE.BufferGeometry()
-    const positions = new Float32Array(count * 3)
-    const colors = new Float32Array(count * 3)
-
-    const colorCore = new THREE.Color(0xe8821a)
-    const colorBright = new THREE.Color(0xffaa44)
-    const colorLight = new THREE.Color(0xffdd88)
-
-    for (let i = 0; i < count * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 100
-      positions[i + 1] = (Math.random() - 0.5) * 100
-      positions[i + 2] = (Math.random() - 0.5) * 200
-
-      const randomValue = Math.random()
-      let selectedColor
-      if (randomValue < 0.7) selectedColor = colorCore
-      else if (randomValue < 0.9) selectedColor = colorBright
-      else selectedColor = colorLight
-
-      colors[i] = selectedColor.r
-      colors[i + 1] = selectedColor.g
-      colors[i + 2] = selectedColor.b
-    }
-
-    starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    starsGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-
-    const starsMaterial = new THREE.PointsMaterial({
-      size: isMobile ? 0.16 : 0.1,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.85,
-      sizeAttenuation: true,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    })
-
-    const starMesh = new THREE.Points(starsGeometry, starsMaterial)
-    scene.add(starMesh)
-
     let animationFrameId: number
-    let isTabVisible = true
-    const startTime = Date.now()
+    let width = (canvas.width = window.innerWidth)
+    let height = (canvas.height = window.innerHeight)
 
-    // Frame throttling for mobile: render at ~30fps instead of 60fps
-    let lastFrameTime = 0
-    const frameInterval = isMobile ? 1000 / 30 : 0  // 30fps on mobile, uncapped on desktop
+    const isMobile = width < 768
+    const numStars = isMobile ? 80 : 180
 
-    const handleVisibilityChange = () => {
-      isTabVisible = !document.hidden
-      if (isTabVisible) {
-        animate(0)
-      } else {
-        cancelAnimationFrame(animationFrameId)
-      }
+    interface Star {
+      x: number
+      y: number
+      z: number
+      radius: number
+      alpha: number
+      speed: number
+      color: string
     }
 
-    document.addEventListener("visibilitychange", handleVisibilityChange)
+    const starColors = [
+      'rgba(192, 132, 252, ', // Lavender
+      'rgba(129, 140, 248, ', // Indigo
+      'rgba(244, 244, 245, ', // Starlight White
+      'rgba(168, 85, 247, ',  // Violet
+    ]
 
-    const animate = (now: number) => {
-      if (!isTabVisible) return
+    const stars: Star[] = Array.from({ length: numStars }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      z: Math.random() * 2 + 0.5,
+      radius: Math.random() * 1.2 + 0.3,
+      alpha: Math.random() * 0.7 + 0.2,
+      speed: Math.random() * 0.15 + 0.05,
+      color: starColors[Math.floor(Math.random() * starColors.length)],
+    }))
 
-      // Frame-rate throttle on mobile
-      if (isMobile && frameInterval > 0) {
-        if (now - lastFrameTime < frameInterval) {
-          animationFrameId = requestAnimationFrame(animate)
-          return
-        }
-        lastFrameTime = now
-      }
-
-      const elapsedTime = (Date.now() - startTime) * 0.0005
-      starMesh.rotation.x = Math.sin(elapsedTime * 0.5) * 0.2
-      starMesh.rotation.y = Math.sin(elapsedTime * 0.3) * 0.3
-
-      // Skip scale animation on mobile (saves a matrix multiply per frame)
-      if (!isMobile) {
-        const scale = 1 + Math.sin(elapsedTime * 0.8) * 0.05
-        starMesh.scale.set(scale, scale, scale)
-      }
-
-      renderer.render(scene, camera)
-      animationFrameId = requestAnimationFrame(animate)
-    }
-
-    animationFrameId = requestAnimationFrame(animate)
-
-    let resizeTimeout: NodeJS.Timeout
     const handleResize = () => {
-      clearTimeout(resizeTimeout)
-      resizeTimeout = setTimeout(() => {
-        if (!canvasRef.current) return
-        camera.aspect = window.innerWidth / window.innerHeight
-        camera.updateProjectionMatrix()
-        renderer.setSize(window.innerWidth, window.innerHeight)
-      }, 200)
+      if (!canvas) return
+      width = canvas.width = window.innerWidth
+      height = canvas.height = window.innerHeight
     }
 
     window.addEventListener('resize', handleResize, { passive: true })
 
+    const render = () => {
+      ctx.clearRect(0, 0, width, height)
+
+      for (let i = 0; i < stars.length; i++) {
+        const star = stars[i]
+        star.y -= star.speed
+        if (star.y < 0) {
+          star.y = height
+          star.x = Math.random() * width
+        }
+
+        ctx.beginPath()
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2)
+        ctx.fillStyle = `${star.color}${star.alpha})`
+        ctx.fill()
+      }
+
+      animationFrameId = requestAnimationFrame(render)
+    }
+
+    render()
+
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange)
       window.removeEventListener('resize', handleResize)
       cancelAnimationFrame(animationFrameId)
-      starsGeometry.dispose()
-      starsMaterial.dispose()
-      renderer.dispose()
     }
   }, [])
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="fixed top-0 left-0 w-full h-full -z-[1] pointer-events-none"
-      style={{ pointerEvents: 'none' }}
-    />
+    <div className="w-full h-auto fixed inset-0 pointer-events-none z-[1]">
+      <canvas
+        ref={canvasRef}
+        className="w-full h-full"
+        style={{ willChange: 'transform' }}
+      />
+    </div>
   )
 }

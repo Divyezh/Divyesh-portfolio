@@ -51,15 +51,19 @@ export const metadata: Metadata = {
     "Web Developer",
     "JavaScript",
     "TypeScript",
-    "Three.js"
+    "Tailwind CSS",
+    "Next.js 16",
+    "Frontend Engineering"
   ],
   authors: [{ name: "Divyesh Soni", url: "https://github.com/Divyezh" }],
+  creator: "Divyesh Soni",
+  publisher: "Divyesh Soni",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Divyesh Soni | Full Stack Developer",
-    description: "Full Stack Software Engineer with experience in Website, Mobile, and Software development. Check out my projects and skills.",
+    title: "Divyesh Soni | Portfolio - Full Stack Software Engineer & AI Developer",
+    description: "Full Stack Software Engineer & Creative AI Developer from Ahmedabad, India. Explore high-performance web systems, AI architectures, and interactive digital products.",
     url: "https://divyesh-portfolio-phi.vercel.app",
     siteName: "Divyesh Soni Portfolio",
     images: [
@@ -75,9 +79,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divyesh Soni | Full Stack Developer",
-    description: "Full Stack Software Engineer with experience in Website, Mobile, and Software development. Check out my projects and skills.",
+    title: "Divyesh Soni | Full Stack Software Engineer & AI Developer",
+    description: "Full Stack Software Engineer & Creative AI Developer. Explore high-performance web systems, AI architectures, and interactive digital products.",
     images: ["/assets/portfolio.png"],
+    creator: "@Divyezh",
+    site: "@Divyezh",
   },
   robots: {
     index: true,
@@ -117,14 +123,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         "name": "Divyesh Soni",
         "url": "https://divyesh-portfolio-phi.vercel.app",
         "image": "https://divyesh-portfolio-phi.vercel.app/assets/portfolio.png",
+        "telephone": "+917383502350",
+        "email": "sonidivyesh2004@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ahmedabad",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
         "sameAs": [
           "https://github.com/Divyezh",
-          "https://www.linkedin.com/in/divyesh-soni-60a5bb2a6/"
+          "https://www.linkedin.com/in/divyesh-soni-60a5bb2a6/",
+          "https://www.instagram.com/divyesh.gym/"
         ],
         "jobTitle": "Full Stack Software Engineer & AI Developer",
         "knowsAbout": [
-          "Next.js",
-          "React",
+          "Next.js 16",
+          "React 19",
           "TypeScript",
           "Node.js",
           "PostgreSQL",
@@ -138,16 +153,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }
 
   return (
-    <html lang="en" className="overflow-x-hidden">
+    <html lang="en" className="overflow-x-hidden" suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/assets/Divyesh.webp" fetchPriority="high" />
         <script
           key="json-ld"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} ${anton.variable} ${bebasNeue.variable} bg-[#050508] overflow-x-hidden`}>
+      <body className={`${inter.className} ${anton.variable} ${bebasNeue.variable} bg-[#050508] overflow-x-hidden`} suppressHydrationWarning>
         <ClientRoot>{children}</ClientRoot>
       </body>
     </html>

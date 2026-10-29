@@ -4,8 +4,8 @@ import path from 'path';
 const nextConfig = {
   productionBrowserSourceMaps: false,
   compress: true,                // Enable gzip/brotli compression
-  eslint: {
-    ignoreDuringBuilds: true,
+  turbopack: {
+    root: path.resolve('.'),
   },
   images: {
     remotePatterns: [
@@ -27,7 +27,6 @@ const nextConfig = {
       'react-icons/fa',
       'react-icons/fa6',
       'framer-motion',
-      '@heroicons/react',
     ],
   },
   async headers() {

@@ -41,7 +41,7 @@ export default function ClientRoot({ children }: { children: React.ReactNode }) 
   return (
     <>
       {mounted && <StarsCanvas />}
-      <div className="relative z-10 w-full min-h-screen overflow-x-hidden">
+      <div className="relative z-10 w-full min-h-screen overflow-x-hidden" suppressHydrationWarning>
         {children}
       </div>
     </>
