@@ -22,11 +22,8 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: [
-      'lucide-react',
-      'react-icons',
-      'react-icons/fa',
-      'react-icons/fa6',
       'framer-motion',
+      'gsap',
     ],
   },
   async headers() {

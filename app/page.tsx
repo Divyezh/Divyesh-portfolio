@@ -1,46 +1,29 @@
-import dynamic from "next/dynamic"
-import Navbar from "@/components/main/navbar"
-import Hero from "@/components/main/hero"
-import SmoothScrollProvider from "@/components/sub/smooth-scroll-provider"
-
-// Code-split below-the-fold sections to minimize initial JavaScript execution & TBT
-const Skills = dynamic(() => import("@/components/main/skills"), {
-  loading: () => <div className="min-h-[600px]" />,
-})
-const CollaborateSection = dynamic(() => import("@/components/main/collaborate-section"), {
-  loading: () => <div className="min-h-[500px]" />,
-})
-const Projects = dynamic(() => import("@/components/main/projects"), {
-  loading: () => <div className="min-h-[600px]" />,
-})
-const ContactSection = dynamic(() => import("@/components/main/contact-section"), {
-  loading: () => <div className="min-h-[600px]" />,
-})
-const Footer = dynamic(() => import("@/components/main/footer"), {
-  loading: () => <div className="min-h-[400px]" />,
-})
+import Hero from '@/components/sections/Hero'
+import Brands from '@/components/sections/Brands'
+import Work from '@/components/sections/Work'
+import Services from '@/components/sections/Services'
+import ProcessFounderDynamic from '@/components/sections/ProcessFounderDynamic'
+import StatementDynamic from '@/components/sections/StatementDynamic'
+import Care from '@/components/sections/Care'
+import FAQ from '@/components/sections/FAQ'
+import Wordmark from '@/components/sections/Wordmark'
+import Footer from '@/components/sections/Footer'
 
 export default function Home() {
   return (
-    <SmoothScrollProvider>
-      <main className="min-h-screen w-full relative bg-[#050508] text-white selection:bg-indigo-500/30 selection:text-white">
-        <Navbar />
-        <div className="flex flex-col">
-          <Hero />
-          <Skills />
-          <CollaborateSection />
-          <Projects />
-          <ContactSection />
-          <Footer />
-        </div>
-      </main>
-    </SmoothScrollProvider>
+    <>
+      <div className="relative z-10 bg-[#070709] shadow-[0_32px_90px_rgba(0,0,0,0.9)]">
+        <Hero />
+        <Brands />
+        <Work />
+        <Services />
+        <ProcessFounderDynamic />
+        <StatementDynamic />
+        <Care />
+        <FAQ />
+        <Wordmark />
+      </div>
+      <Footer />
+    </>
   )
 }
-
-
-
-
-
-
-
