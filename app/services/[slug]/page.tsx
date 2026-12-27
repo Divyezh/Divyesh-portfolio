@@ -74,32 +74,32 @@ export default async function ServiceComingSoonPage({
 
   return (
     <div
-      className="min-h-[100dvh] bg-[#070709] text-white flex flex-col justify-between pt-28 sm:pt-36 pb-12 px-5 sm:px-8 md:px-16 relative overflow-hidden"
+      className="min-h-[100dvh] bg-[#00545f] text-[#ecffb6] flex flex-col justify-between pt-28 sm:pt-36 pb-12 px-5 sm:px-8 md:px-16 relative overflow-hidden"
       style={{
         backgroundImage:
-          'linear-gradient(rgba(250,204,21,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(250,204,21,0.04) 1px, transparent 1px)',
+          'linear-gradient(rgba(214,251,0,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(214,251,0,0.05) 1px, transparent 1px)',
         backgroundSize: '56px 56px',
       }}
     >
-      {/* Ambient yellow radial glow */}
+      {/* Ambient neon-lime radial glow */}
       <div
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[360px] rounded-full bg-[#FACC15]/10 blur-[140px]"
+        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[360px] rounded-full bg-[#d6fb00]/12 blur-[140px]"
         aria-hidden="true"
       />
 
       <div className="relative z-10 max-w-4xl mx-auto w-full my-auto">
         {/* Coming Soon Status Pill */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#141418] border border-[#FACC15]/40 mb-8">
-          <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FACC15]">
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#003b43] border border-[#d6fb00]/45 mb-8">
+          <span className="w-2 h-2 rounded-full bg-[#d6fb00] animate-pulse" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d6fb00]">
             Coming Soon // {service.n} · {service.subtitle}
           </span>
         </div>
 
         {/* Big Display Headline */}
-        <h1 className="font-display font-bold text-[clamp(44px,8vw,96px)] leading-[0.98] tracking-[-0.035em] text-white">
+        <h1 className="font-display font-bold text-[clamp(38px,7vw,84px)] leading-[1.05] tracking-[0.01em] text-[#ecffb6]">
           {service.title}
-          <span className="text-[#FACC15]">.</span>
+          <span className="text-[#d6fb00]">.</span>
         </h1>
 
         <p className="mt-5 text-[16px] sm:text-[19px] text-[--mid] leading-relaxed max-w-2xl">
@@ -111,7 +111,7 @@ export default async function ServiceComingSoonPage({
           {service.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3.5 py-1.5 rounded-full bg-[#141418] border border-white/10 font-mono text-[11px] text-zinc-200"
+              className="px-3.5 py-1.5 rounded-full bg-[#003b43] border border-[#ecffb6]/15 font-mono text-[11px] text-[#ecffb6]/90"
             >
               {tag}
             </span>
@@ -122,25 +122,36 @@ export default async function ServiceComingSoonPage({
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             href="/#services"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-[13px] transition-colors"
+            className="group/back inline-flex items-center gap-3 pl-1.5 pr-5 py-1.5 rounded-[14px] bg-[#003b43] hover:bg-[#004953] border border-[#ecffb6]/20 text-[#ecffb6] font-semibold text-[13px] transition-colors"
           >
-            <span>← Back to Portfolio</span>
+            <span
+              aria-hidden="true"
+              className="w-8 h-8 rounded-[10px] bg-[#ecffb6]/15 text-[#ecffb6] inline-flex items-center justify-center"
+            >
+              ←
+            </span>
+            <span>Back to Portfolio</span>
           </Link>
 
           <a
             href="mailto:sonidivyesh2004@gmail.com"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#070709] font-bold text-[13px] shadow-[0_6px_26px_rgba(250,204,21,0.28)] transition-colors"
+            className="group/call inline-flex items-center gap-3.5 pl-5 pr-1.5 py-1.5 rounded-[14px] bg-[#d6fb00] hover:bg-[#c8eb00] text-[#003b43] font-bold text-[13px] shadow-[0_6px_26px_rgba(214,251,0,0.28)] transition-colors"
           >
             <span>Book a free call</span>
-            <span>→</span>
+            <span
+              aria-hidden="true"
+              className="w-8 h-8 rounded-[10px] bg-[#ecffb6] text-[#003b43] inline-flex items-center justify-center transition-transform group-hover/call:scale-105"
+            >
+              →
+            </span>
           </a>
         </div>
       </div>
 
       {/* Bottom Quick Switcher */}
-      <div className="relative z-10 max-w-4xl mx-auto w-full pt-10 mt-12 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-zinc-400 font-mono text-[11px] uppercase tracking-widest">
-          <BrandMark size={16} color="#FACC15" />
+      <div className="relative z-10 max-w-4xl mx-auto w-full pt-10 mt-12 border-t border-[#ecffb6]/15 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-2 text-[--mid] font-mono text-[11px] uppercase tracking-widest">
+          <BrandMark size={16} color="#d6fb00" />
           <span>Explore other services</span>
         </div>
 
@@ -151,8 +162,8 @@ export default async function ServiceComingSoonPage({
               href={`/services/${item.slug}`}
               className={`px-3.5 py-1.5 rounded-full font-mono text-[11px] transition-colors ${
                 item.slug === service.slug
-                  ? 'bg-[#FACC15] text-[#070709] font-bold'
-                  : 'bg-[#141418] text-zinc-300 border border-white/10 hover:border-[#FACC15]/60 hover:text-white'
+                  ? 'bg-[#d6fb00] text-[#003b43] font-bold'
+                  : 'bg-[#003b43] text-[#ecffb6]/85 border border-[#ecffb6]/15 hover:border-[#d6fb00]/60 hover:text-[#ecffb6]'
               }`}
             >
               {item.n} {item.title}

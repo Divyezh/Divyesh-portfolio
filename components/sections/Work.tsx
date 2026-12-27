@@ -6,6 +6,7 @@ import { FolderCard, FolderCardProps } from '@/components/ui/FolderCard'
 import { BrandMark } from '@/components/ui/BrandMark'
 import { Button } from '@/components/ui/Button'
 import { EXPO_OUT } from '@/lib/motion'
+import Brands from './Brands'
 
 const PROJECTS: FolderCardProps[] = [
   {
@@ -19,7 +20,7 @@ const PROJECTS: FolderCardProps[] = [
       '/projects/ojas-hospital.webp',
       '/projects/portfolio.webp',
     ],
-    accentBg: 'rgba(18, 18, 22, 0.92)',
+    accentBg: 'rgba(0, 44, 50, 0.94)',
   },
   {
     title: 'Viva Meeting',
@@ -32,7 +33,7 @@ const PROJECTS: FolderCardProps[] = [
       '/projects/viva-meeting.webp',
       '/projects/velvet-ai.webp',
     ],
-    accentBg: 'rgba(20, 20, 25, 0.92)',
+    accentBg: 'rgba(0, 50, 56, 0.94)',
   },
   {
     title: 'VELVET.AI',
@@ -45,7 +46,7 @@ const PROJECTS: FolderCardProps[] = [
       '/projects/velvet-ai.webp',
       '/projects/viva-meeting.webp',
     ],
-    accentBg: 'rgba(18, 18, 22, 0.92)',
+    accentBg: 'rgba(0, 44, 50, 0.94)',
   },
   {
     title: 'Arijit World',
@@ -58,7 +59,7 @@ const PROJECTS: FolderCardProps[] = [
       '/projects/arijit-world.webp',
       '/projects/ojas-hospital.webp',
     ],
-    accentBg: 'rgba(20, 20, 25, 0.92)',
+    accentBg: 'rgba(0, 50, 56, 0.94)',
   },
 ]
 
@@ -66,18 +67,25 @@ export default function Work() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section id="work" className="bg-[--bg] py-16 sm:py-24 px-5 sm:px-8 md:px-16">
-      <div className="max-w-7xl mx-auto">
+    <section
+      id="work"
+      className="bg-[#ecffb6] text-[#003b43] min-h-[100dvh] flex flex-col justify-center py-16 sm:py-24 px-5 sm:px-8 md:px-16"
+    >
+      <div className="max-w-7xl mx-auto w-full">
+        {/* Brands Bar Integrated Inside Full-Page Work Showcase */}
+        <div className="mb-12 sm:mb-16 pb-10 border-b border-[#00545f]/15">
+          <Brands embedded tone="light" />
+        </div>
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <BrandMark size={16} color="#FACC15" />
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[--mid]">
+              <BrandMark size={16} color="#003b43" />
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#00545f]">
                 Selected Work
               </span>
             </div>
-            <h2 className="font-display font-bold text-[clamp(38px,5.2vw,66px)] leading-[0.98] tracking-[-0.03em] text-white">
+            <h2 className="font-display font-bold text-[clamp(34px,4.6vw,58px)] leading-[1.06] tracking-[0.01em] text-[#003b43]">
               Real products
               <br />
               for real clients.
@@ -85,14 +93,14 @@ export default function Work() {
           </div>
 
           <div className="max-w-sm">
-            <p className="text-[--mid] text-[15px] sm:text-[16px] leading-relaxed font-normal mb-4">
+            <p className="text-[#004852] text-[15px] sm:text-[16px] leading-relaxed font-normal mb-4">
               Production web systems and interactive apps built with precision. Every card opens a
               live experience.
             </p>
             <Button
               variant="text-link"
               onClick={() => window.open('https://github.com/Divyezh', '_blank', 'noopener,noreferrer')}
-              className="text-[#FACC15] after:bg-[#FACC15] font-semibold"
+              className="text-[#003b43] after:bg-[#00545f] font-semibold"
             >
               View all projects →
             </Button>

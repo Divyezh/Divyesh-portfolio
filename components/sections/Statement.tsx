@@ -52,18 +52,18 @@ export default function Statement() {
   const splitWords = TEXT.split(' ')
 
   return (
-    <section className="bg-[#070709] py-24 sm:py-32 px-5 sm:px-8 md:px-20">
+    <section className="bg-[#ecffb6] text-[#003b43] min-h-[100dvh] flex flex-col justify-center py-24 sm:py-32 px-5 sm:px-8 md:px-20">
       <div className="max-w-5xl mx-auto">
         <div className="flex items-center gap-2 mb-6">
-          <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
-          <span className="font-mono text-[11px] uppercase tracking-widest text-[--mid]">
+          <span className="w-2 h-2 rounded-full bg-[#00545f]" />
+          <span className="font-mono text-[11px] uppercase tracking-widest text-[#004f59]">
             Philosophy
           </span>
         </div>
 
         <div
           ref={containerRef}
-          className="text-[clamp(28px,4.2vw,54px)] font-bold leading-[1.12] tracking-[-0.03em]"
+          className="font-display text-[clamp(24px,3.6vw,46px)] font-bold leading-[1.18] tracking-[0.01em]"
         >
           {splitWords.map((word, i) => {
             const isHighlight = word === 'after' || word === 'launch,'
@@ -71,7 +71,9 @@ export default function Statement() {
               <span
                 key={`${word}-${i}`}
                 className={`statement-word inline-block mr-[0.26em] opacity-20 ${
-                  isHighlight ? 'text-[#FACC15]' : 'text-white'
+                  isHighlight
+                    ? 'bg-[#d6fb00] text-[#003b43] px-2 rounded-md'
+                    : 'text-[#003b43]'
                 }`}
               >
                 {word}

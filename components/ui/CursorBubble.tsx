@@ -34,8 +34,8 @@ export function CursorBubble({ label, active }: { label: string; active: boolean
       animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.6 }}
       transition={GENTLE}
       aria-hidden="true"
-      className="fixed top-0 left-0 z-50 w-16 h-16 rounded-full bg-[#FACC15]
-                 hidden md:flex items-center justify-center font-bold text-[#070709] text-[13px]
+      className="fixed top-0 left-0 z-50 w-16 h-16 rounded-full bg-[#d6fb00]
+                 hidden md:flex items-center justify-center font-bold text-[#003b43] text-[13px]
                  pointer-events-none shadow-lg"
     >
       {label}

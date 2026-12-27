@@ -43,10 +43,10 @@ export default function Footer() {
       style={{ clipPath: 'polygon(0% 0, 100% 0%, 100% 100%, 0 100%)' }}
     >
       <footer
-        className="md:sticky md:bottom-0 w-full min-h-[100dvh] flex flex-col justify-between bg-[#141416] text-white overflow-hidden pt-20 sm:pt-24 pb-0"
+        className="md:sticky md:bottom-0 w-full min-h-[100dvh] flex flex-col justify-between bg-[#002e35] text-[#ecffb6] overflow-hidden pt-20 sm:pt-24 pb-0"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)',
+            'linear-gradient(rgba(236,255,182,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(236,255,182,0.04) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
         }}
       >
@@ -56,18 +56,18 @@ export default function Footer() {
         >
           {/* Top 4-Column Grid */}
           <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 md:px-16">
-            <div className="grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-white/10">
+            <div className="grid grid-cols-2 md:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-[#ecffb6]/15">
               {/* Col 1: Brand Mark + Identity */}
               <div className="col-span-2 md:col-span-4">
-                <div className="text-white mb-4">
-                  <BrandMark size={28} color="#FACC15" />
+                <div className="text-[#ecffb6] mb-4">
+                  <BrandMark size={28} color="#d6fb00" />
                 </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-300">
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#ecffb6]/90 font-semibold">
                   DIVYESH SONI · FRONTEND &amp; MOTION
                 </p>
                 <p
                   suppressHydrationWarning
-                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500 mt-1.5"
+                  className="font-mono text-[11px] uppercase tracking-[0.16em] text-[--mid] mt-1.5"
                 >
                   ©{new Date().getFullYear()} · AHMEDABAD / WORLDWIDE
                 </p>
@@ -75,7 +75,7 @@ export default function Footer() {
 
               {/* Col 2: Studio Links */}
               <div className="md:col-span-2">
-                <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase mb-4 block">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[--mid] uppercase mb-4 block">
                   Studio
                 </span>
                 {[
@@ -88,7 +88,7 @@ export default function Footer() {
                     key={item.label}
                     type="button"
                     onClick={() => scrollTo(item.id)}
-                    className="block text-left text-zinc-200 hover:text-[#FACC15] text-[15px] mb-2.5 transition-all hover:translate-x-1 duration-200 cursor-pointer"
+                    className="block text-left text-[#ecffb6]/90 hover:text-[#d6fb00] font-medium text-[15px] mb-2.5 transition-all hover:translate-x-1 duration-200 cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -97,7 +97,7 @@ export default function Footer() {
 
               {/* Col 3: Connect Links */}
               <div className="md:col-span-3">
-                <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase mb-4 block">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[--mid] uppercase mb-4 block">
                   Connect
                 </span>
                 {[
@@ -117,51 +117,61 @@ export default function Footer() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-zinc-200 hover:text-[#FACC15] text-[15px] mb-2.5 transition-colors"
+                    className="block text-[#ecffb6]/90 hover:text-[#d6fb00] font-medium text-[15px] mb-2.5 transition-colors"
                   >
                     {link.label}
                   </a>
                 ))}
               </div>
 
-              {/* Col 4: Contact + Yellow CTA Pill + Arrow Circle */}
+              {/* Col 4: Contact + Neon-Lime Squircle CTA */}
               <div className="col-span-2 md:col-span-3">
-                <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase mb-4 block">
+                <span className="font-mono text-[10px] tracking-[0.18em] text-[--mid] uppercase mb-4 block">
                   Contact
                 </span>
                 <a
                   href="mailto:sonidivyesh2004@gmail.com"
-                  className="block text-white hover:text-[#FACC15] text-[15px] mb-1.5 transition-colors break-all"
+                  className="block text-[#ecffb6] hover:text-[#d6fb00] font-semibold text-[15px] mb-1.5 transition-colors break-all"
                 >
                   sonidivyesh2004@gmail.com
                 </a>
                 <a
                   href="tel:+917383502350"
-                  className="block text-zinc-300 hover:text-[#FACC15] text-[15px] mb-6 transition-colors"
+                  className="block text-[--mid] hover:text-[#ecffb6] text-[15px] mb-6 transition-colors"
                 >
                   +91 73835 02350
                 </a>
 
-                <div className="flex items-center gap-1.5">
-                  <a
-                    href="mailto:sonidivyesh2004@gmail.com"
-                    className="h-10 px-5 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#070709] font-bold text-[13px] inline-flex items-center justify-center transition-colors"
+                <a
+                  href="mailto:sonidivyesh2004@gmail.com"
+                  className="group/fcta inline-flex items-center gap-3.5 pl-5 pr-1.5 py-1.5 rounded-[14px] bg-[#d6fb00] hover:bg-[#c8eb00] text-[#003b43] font-bold text-[13px] shadow-[0_6px_24px_rgba(214,251,0,0.28)] transition-colors"
+                >
+                  <span>Book a free call</span>
+                  <span
+                    aria-hidden="true"
+                    className="w-8 h-8 rounded-[10px] bg-[#ecffb6] text-[#003b43] inline-flex items-center justify-center transition-transform duration-200 group-hover/fcta:scale-105"
                   >
-                    Book a free call
-                  </a>
-                  <a
-                    href="tel:+917383502350"
-                    aria-label="Call Divyesh Soni"
-                    className="w-10 h-10 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#070709] inline-flex items-center justify-center font-bold text-sm transition-transform hover:scale-105"
-                  >
-                    →
-                  </a>
-                </div>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="transition-transform duration-200 group-hover/fcta:translate-x-0.5"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </span>
+                </a>
               </div>
             </div>
 
             {/* Bottom Utility Row */}
-            <div className="flex items-center justify-between py-5 text-zinc-500 text-[10.5px] font-mono tracking-[0.16em] uppercase">
+            <div className="flex items-center justify-between py-5 text-[--mid] text-[10.5px] font-mono tracking-[0.16em] uppercase">
               <div className="flex items-center gap-5">
                 <span>Privacy</span>
                 <span>Terms</span>
@@ -169,7 +179,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => scrollTo('top')}
-                className="text-zinc-300 hover:text-[#FACC15] transition-colors cursor-pointer"
+                className="text-[#ecffb6] font-semibold hover:text-[#d6fb00] transition-colors cursor-pointer"
               >
                 BACK TO TOP ↑
               </button>
@@ -178,7 +188,7 @@ export default function Footer() {
 
           {/* Massive Edge-to-Edge Interactive Dot Matrix Wordmark */}
           <div className="w-full mt-auto pt-2">
-            <DotMatrixText text="divyesh" />
+            <DotMatrixText text="divyesh" tone="dark" />
           </div>
         </motion.div>
       </footer>

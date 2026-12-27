@@ -21,7 +21,7 @@ export function FolderCard({
   tags,
   url,
   images,
-  accentBg = 'rgba(20, 20, 25, 0.92)',
+  accentBg = 'rgba(0, 44, 50, 0.94)',
 }: FolderCardProps) {
   const controls = useAnimation()
   const shouldReduceMotion = useReducedMotion()
@@ -33,21 +33,22 @@ export function FolderCard({
       rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
       onHoverStart={() => !shouldReduceMotion && controls.start('hover')}
       onHoverEnd={() => !shouldReduceMotion && controls.start('rest')}
-      className="group relative block rounded-[28px] bg-[#111115] border border-white/[0.08]
-                 hover:border-[#FACC15] transition-colors duration-300 overflow-hidden pt-8 sm:pt-10 shadow-xl"
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
+      className="group relative block rounded-[28px] bg-[#003b43] border border-[#ecffb6]/12
+                 hover:border-[#d6fb00] transition-colors duration-300 overflow-hidden pt-8 sm:pt-10 shadow-xl"
     >
       {/* Top stage: 3 fanned real project screens peeking out */}
       <div className="relative h-[220px] sm:h-[260px] w-full flex items-end justify-center px-6">
         {/* Left tilted card */}
         <motion.div
           variants={{
-            rest: { x: -78, y: 18, rotate: -8, scale: 0.94 },
-            hover: { x: -94, y: 2, rotate: -12, scale: 0.97 },
+            rest: { x: -62, y: 18, rotate: -8, scale: 0.92 },
+            hover: { x: -86, y: 2, rotate: -12, scale: 0.97 },
           }}
           initial="rest"
           animate={controls}
           transition={GENTLE}
-          className="absolute bottom-6 w-[140px] sm:w-[175px] h-[120px] sm:h-[145px] rounded-xl overflow-hidden shadow-2xl border border-white/15 bg-[#09090B] z-0"
+          className="absolute bottom-6 w-[132px] sm:w-[175px] h-[116px] sm:h-[145px] rounded-xl overflow-hidden shadow-2xl border border-[#ecffb6]/20 bg-[#00282e] z-0"
         >
           <img
             src={images[0]}
@@ -61,13 +62,13 @@ export function FolderCard({
         {/* Right tilted card */}
         <motion.div
           variants={{
-            rest: { x: 78, y: 18, rotate: 8, scale: 0.94 },
-            hover: { x: 94, y: 2, rotate: 12, scale: 0.97 },
+            rest: { x: 62, y: 18, rotate: 8, scale: 0.92 },
+            hover: { x: 86, y: 2, rotate: 12, scale: 0.97 },
           }}
           initial="rest"
           animate={controls}
           transition={GENTLE}
-          className="absolute bottom-6 w-[140px] sm:w-[175px] h-[120px] sm:h-[145px] rounded-xl overflow-hidden shadow-2xl border border-white/15 bg-[#09090B] z-0"
+          className="absolute bottom-6 w-[132px] sm:w-[175px] h-[116px] sm:h-[145px] rounded-xl overflow-hidden shadow-2xl border border-[#ecffb6]/20 bg-[#00282e] z-0"
         >
           <img
             src={images[2]}
@@ -87,7 +88,7 @@ export function FolderCard({
           initial="rest"
           animate={controls}
           transition={GENTLE}
-          className="relative w-[200px] sm:w-[250px] h-[155px] sm:h-[185px] rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-[#09090B] z-10"
+          className="relative w-[200px] sm:w-[250px] h-[155px] sm:h-[185px] rounded-xl overflow-hidden shadow-2xl border border-[#ecffb6]/25 bg-[#00282e] z-10"
         >
           <img
             src={images[1]}
@@ -103,16 +104,16 @@ export function FolderCard({
       <div className="relative z-20 -mt-10">
         <div className="flex items-end">
           <div
-            className="px-6 sm:px-7 pt-4 pb-2 rounded-tr-[24px] backdrop-blur-xl border-t border-r border-white/10"
+            className="px-6 sm:px-7 pt-4 pb-2 rounded-tr-[24px] backdrop-blur-xl border-t border-r border-[#ecffb6]/15"
             style={{ background: accentBg }}
           >
-            <h3 className="font-display font-bold text-[19px] sm:text-[22px] text-white group-hover:text-[#FACC15] transition-colors leading-tight tracking-tight">
+            <h3 className="font-display font-bold text-[19px] sm:text-[22px] text-[#ecffb6] group-hover:text-[#d6fb00] transition-colors leading-tight tracking-tight">
               {title}
             </h3>
             <p className="text-[12.5px] sm:text-[13px] text-[--mid] mt-0.5">{subtitle}</p>
           </div>
           <div
-            className="flex-1 h-4 border-t border-white/10 backdrop-blur-xl"
+            className="flex-1 h-4 border-t border-[#ecffb6]/15 backdrop-blur-xl"
             style={{ background: accentBg }}
           />
         </div>
@@ -126,7 +127,7 @@ export function FolderCard({
             {tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white/80 font-mono text-[10.5px]"
+                className="px-2.5 py-1 rounded-full bg-[#ecffb6]/[0.08] border border-[#ecffb6]/15 text-[#ecffb6]/85 font-mono text-[10.5px]"
               >
                 {tag}
               </span>
@@ -139,7 +140,7 @@ export function FolderCard({
             initial="rest"
             animate={controls}
             transition={SNAP}
-            className="w-10 h-10 rounded-full bg-white/10 border border-white/15 group-hover:bg-[#FACC15] group-hover:text-[#070709] group-hover:border-[#FACC15] text-white flex items-center justify-center text-base shrink-0 transition-colors"
+            className="w-10 h-10 rounded-full bg-[#ecffb6]/10 border border-[#ecffb6]/20 group-hover:bg-[#d6fb00] group-hover:text-[#003b43] group-hover:border-[#d6fb00] text-[#ecffb6] flex items-center justify-center text-base shrink-0 transition-colors"
           >
             →
           </motion.span>

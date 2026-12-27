@@ -338,7 +338,7 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
   const { ctx, w, h } = setup
 
   ctx.clearRect(0, 0, w, h)
-  ctx.fillStyle = '#09090B'
+  ctx.fillStyle = '#00282e'
   roundRect(ctx, 0, 0, w, h, 14)
   ctx.fill()
 
@@ -346,42 +346,42 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
   const innerW = w - pad * 2
 
   if (index === 0) {
-    // UI / UX Design System — Black & Yellow swatches + wireframe
+    // UI / UX Design System — Teal, Lime & Mint-Cream swatches + wireframe
     const gap = 8
     const swatchH = Math.max(28, h * 0.28)
     const w1 = innerW * 0.42
     const w2 = innerW * 0.30
     const w3 = Math.max(16, innerW - w1 - w2 - gap * 2)
 
-    ctx.fillStyle = '#FACC15'
+    ctx.fillStyle = '#d6fb00'
     roundRect(ctx, pad, pad, w1, swatchH, 6)
     ctx.fill()
 
-    ctx.fillStyle = '#27272A'
+    ctx.fillStyle = '#00545f'
     roundRect(ctx, pad + w1 + gap, pad, w2, swatchH, 6)
     ctx.fill()
 
-    ctx.fillStyle = '#FAFAFA'
+    ctx.fillStyle = '#ecffb6'
     roundRect(ctx, pad + w1 + w2 + gap * 2, pad, w3, swatchH, 6)
     ctx.fill()
 
     // Wireframe panel
     const wireY = pad + swatchH + 10
     const wireH = Math.max(24, h - wireY - pad)
-    ctx.strokeStyle = 'rgba(255,255,255,0.2)'
+    ctx.strokeStyle = 'rgba(236,255,182,0.28)'
     ctx.lineWidth = 1
     roundRect(ctx, pad, wireY, innerW, wireH, 8)
     ctx.stroke()
 
-    ctx.fillStyle = '#FFFDFD'
+    ctx.fillStyle = '#ecffb6'
     roundRect(ctx, pad + 10, wireY + 10, innerW * 0.55, 8, 4)
     ctx.fill()
 
-    ctx.fillStyle = 'rgba(255,255,255,0.35)'
+    ctx.fillStyle = 'rgba(236,255,182,0.4)'
     roundRect(ctx, pad + 10, wireY + 24, innerW * 0.78, 6, 3)
     ctx.fill()
 
-    ctx.fillStyle = '#FACC15'
+    ctx.fillStyle = '#d6fb00'
     roundRect(ctx, pad + 10, wireY + 36, Math.min(62, innerW * 0.38), 12, 6)
     ctx.fill()
     return
@@ -392,7 +392,7 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
     const rows = 5
     const rowGap = (h - pad * 2) / rows
     for (let i = 0; i < rows; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#FACC15' : '#A1A1AA'
+      ctx.fillStyle = i % 2 === 0 ? '#d6fb00' : '#8cbec4'
       roundRect(
         ctx,
         pad + (i % 2) * 10,
@@ -406,17 +406,17 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
     const cx = w - pad - 28
     const cy = h / 2
     const rad = Math.min(26, h * 0.24)
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+    ctx.strokeStyle = 'rgba(236,255,182,0.16)'
     ctx.lineWidth = 6
     ctx.beginPath()
     ctx.arc(cx, cy, rad, 0, Math.PI * 2)
     ctx.stroke()
-    ctx.strokeStyle = '#FACC15'
+    ctx.strokeStyle = '#d6fb00'
     ctx.beginPath()
     ctx.arc(cx, cy, rad, -Math.PI / 2, Math.PI * 1.42)
     ctx.stroke()
-    ctx.fillStyle = '#FFFFFF'
-    ctx.font = 'bold 14px Inter, sans-serif'
+    ctx.fillStyle = '#ecffb6'
+    ctx.font = 'bold 14px Orbitron, Inter, sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.fillText('99', cx, cy)
@@ -425,7 +425,7 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
 
   if (index === 2) {
     // Motion & Interaction — Bezier easing curve
-    ctx.strokeStyle = 'rgba(255,255,255,0.12)'
+    ctx.strokeStyle = 'rgba(236,255,182,0.16)'
     ctx.lineWidth = 1
     for (let x = pad + 8; x <= w - pad - 8; x += 28) {
       ctx.beginPath()
@@ -433,18 +433,18 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
       ctx.lineTo(x, h - pad)
       ctx.stroke()
     }
-    ctx.strokeStyle = '#FACC15'
+    ctx.strokeStyle = '#d6fb00'
     ctx.lineWidth = 2.8
     ctx.beginPath()
     ctx.moveTo(pad + 8, h - pad - 10)
     ctx.bezierCurveTo(w * 0.35, h - pad - 10, w * 0.45, pad + 10, w - pad - 8, pad + 10)
     ctx.stroke()
 
-    ctx.fillStyle = '#FFFFFF'
+    ctx.fillStyle = '#ecffb6'
     ctx.beginPath()
     ctx.arc(w * 0.44, h * 0.56, 6, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#FACC15'
+    ctx.fillStyle = '#d6fb00'
     ctx.beginPath()
     ctx.arc(w - pad - 8, pad + 10, 5, 0, Math.PI * 2)
     ctx.fill()
@@ -453,11 +453,11 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
 
   // Full-Stack Web Apps — Architecture nodes
   const nodes = [
-    { x: pad + 26, y: h / 2, color: '#FACC15', label: 'UI' },
-    { x: w / 2, y: h / 2, color: '#27272A', label: 'API' },
-    { x: w - pad - 26, y: h / 2, color: '#FAFAFA', label: 'DB' },
+    { x: pad + 26, y: h / 2, color: '#d6fb00', label: 'UI' },
+    { x: w / 2, y: h / 2, color: '#00545f', label: 'API' },
+    { x: w - pad - 26, y: h / 2, color: '#ecffb6', label: 'DB' },
   ]
-  ctx.strokeStyle = 'rgba(250,204,21,0.65)'
+  ctx.strokeStyle = 'rgba(214,251,0,0.65)'
   ctx.lineWidth = 2
   ctx.setLineDash([4, 4])
   ctx.beginPath()
@@ -471,7 +471,7 @@ export function drawServicePreview(canvas: HTMLCanvasElement, index: number) {
     ctx.beginPath()
     ctx.arc(node.x, node.y, 20, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = node.color === '#27272A' ? '#FACC15' : '#070709'
+    ctx.fillStyle = node.color === '#00545f' ? '#d6fb00' : '#003b43'
     ctx.font = 'bold 10px monospace'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'

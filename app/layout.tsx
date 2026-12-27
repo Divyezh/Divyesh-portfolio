@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Inter, JetBrains_Mono, Orbitron } from 'next/font/google'
 import LenisProvider from '@/providers/LenisProvider'
 import PillNav from '@/components/global/PillNav'
 import ScrollBar from '@/components/global/ScrollBar'
@@ -13,6 +13,13 @@ const inter = Inter({
   display: 'swap',
 })
 
+const orbitron = Orbitron({
+  subsets: ['latin'],
+  variable: '--font-display',
+  weight: ['400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+})
+
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
@@ -21,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#070709',
+  themeColor: '#00545f',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -111,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${orbitron.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/Button'
 import { EXPO_OUT } from '@/lib/motion'
 import HeroMockupMarquee from './HeroMockupMarquee'
+import HeroShaderBg from './HeroShaderBg'
 
 const TYPED_WORDS = ['Launch.', 'Interfaces.', 'Products.']
 
@@ -48,9 +49,22 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[100dvh] flex flex-col justify-between pt-24 sm:pt-28 pb-8 overflow-x-hidden bg-[--bg]"
+      className="relative min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-28 pb-12 sm:pb-24 overflow-x-hidden bg-[#001e24]"
     >
-      <div>
+      {/* Interactive WebGL GLSL Atmospheric Shader (#001e24 -> #00545f -> #d6fb00 -> #ecffb6) */}
+      <HeroShaderBg />
+
+      {/* Subtle large background brand watermark matching inspiration atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-x-0 top-[44%] -translate-y-1/2 flex justify-center z-[1] overflow-hidden"
+      >
+        <span className="font-display font-black text-[22vw] leading-none tracking-[-0.06em] text-[#ecffb6]/[0.05] lowercase">
+          divyesh
+        </span>
+      </div>
+
+      <div className="relative z-10">
         {/* Centered Giant Headline */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 28 }}
@@ -58,7 +72,7 @@ export default function Hero() {
           transition={{ duration: 0.85, ease: EXPO_OUT }}
           className="px-5 sm:px-8 text-center max-w-5xl mx-auto shrink-0"
         >
-          <h1 className="font-display font-semibold sm:font-bold text-[clamp(44px,7.2vw,96px)] leading-[1.0] tracking-[-0.035em] text-[--ink]">
+          <h1 className="font-display font-bold text-[clamp(38px,6.4vw,86px)] leading-[1.06] tracking-[0.01em] text-[--ink]">
             From Idea
             <br />
             <span className="inline-flex items-baseline justify-center gap-3 sm:gap-5">
@@ -68,17 +82,17 @@ export default function Hero() {
                   className="absolute inset-x-0 bottom-1 top-1 sm:top-2 -mx-2 sm:-mx-3 rounded-sm"
                   style={{
                     background:
-                      'linear-gradient(90deg, rgba(250,204,21,0.22) 0%, rgba(250,204,21,0.08) 100%)',
+                      'linear-gradient(90deg, rgba(214,251,0,0.24) 0%, rgba(236,255,182,0.08) 100%)',
                   }}
                 />
-                <span className="relative text-[#FACC15] font-bold">
+                <span className="relative text-[#d6fb00] font-extrabold">
                   {displayed || '\u00A0'}
                 </span>
                 {!shouldReduceMotion && (
                   <motion.span
                     animate={{ opacity: [1, 0] }}
                     transition={{ duration: 0.5, repeat: Infinity, repeatType: 'reverse' }}
-                    className="inline-block align-baseline ml-1 w-[3px] h-[0.78em] bg-[#FACC15]"
+                    className="inline-block align-baseline ml-1 w-[3px] h-[0.78em] bg-[#d6fb00]"
                     aria-hidden="true"
                   />
                 )}
@@ -99,25 +113,15 @@ export default function Hero() {
             perform fast and bring real results.
           </p>
 
-          <div className="mt-5 sm:mt-6 flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
-            <div className="flex items-center gap-1.5">
-              <Button variant="accent" size="md" onClick={() => scrollTo('contact')}>
-                Book a free call
-              </Button>
-              <button
-                type="button"
-                onClick={() => scrollTo('contact')}
-                aria-label="Book a free call"
-                className="w-11 h-11 rounded-full bg-[#FACC15] hover:bg-[#FDE047] text-[#070709] flex items-center justify-center font-bold text-base shadow-sm transition-transform hover:scale-105 cursor-pointer"
-              >
-                →
-              </button>
-            </div>
+          <div className="mt-5 sm:mt-6 flex items-center justify-center gap-4 sm:gap-6 flex-wrap">
+            <Button variant="accent" size="md" onClick={() => scrollTo('contact')}>
+              Book a free call
+            </Button>
 
             <Button
               variant="text-link"
               onClick={() => scrollTo('work')}
-              className="text-white after:bg-[#FACC15] ml-2 font-semibold"
+              className="text-[#ecffb6] after:bg-[#d6fb00] font-semibold"
             >
               View my work →
             </Button>
@@ -126,7 +130,7 @@ export default function Hero() {
       </div>
 
       {/* Full-width 3D Curved Project Showcase */}
-      <div className="mt-4 sm:mt-6 shrink-0">
+      <div className="relative z-10 mt-4 sm:mt-6 shrink-0">
         <HeroMockupMarquee />
       </div>
     </section>

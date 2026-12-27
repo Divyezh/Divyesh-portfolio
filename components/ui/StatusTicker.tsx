@@ -36,29 +36,29 @@ export function StatusTicker() {
         {[...ROWS, ...ROWS].map((row, i) => (
           <div
             key={`${row.label}-${i}`}
-            className="flex items-center justify-between h-10 px-3.5 rounded-xl bg-[#18181D] border border-white/[0.06] text-[13px]"
+            className="flex items-center justify-between h-10 px-3.5 rounded-xl bg-[#003b43] border border-[#ecffb6]/10 text-[13px]"
           >
             <span className="text-[--mid] font-mono text-[12px]">{row.label}</span>
             <div className="flex items-center gap-2">
               {row.active ? (
-                <span className="w-4 h-4 rounded-full bg-[#FACC15] flex items-center justify-center text-[9px] font-bold text-[#070709]">
+                <span className="w-4 h-4 rounded-full bg-[#d6fb00] flex items-center justify-center text-[9px] font-bold text-[#003b43]">
                   ✓
                 </span>
               ) : (
-                <span className="w-4 h-4 rounded-full bg-white/10 flex items-center justify-center text-[9px] text-zinc-400">
+                <span className="w-4 h-4 rounded-full bg-[#ecffb6]/15 flex items-center justify-center text-[9px] text-[#ecffb6]">
                   ◷
                 </span>
               )}
-              <span className="font-mono text-[11px] text-white">{row.status}</span>
+              <span className="font-mono text-[11px] text-[#ecffb6]">{row.status}</span>
             </div>
           </div>
         ))}
       </motion.div>
 
-      {/* Grainy yellow scanner band at center */}
+      {/* Grainy neon-lime scanner band at center */}
       <div
         className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-11 opacity-25 mix-blend-overlay
-                   bg-gradient-to-r from-[#FACC15]/40 via-[#FACC15] to-[#FACC15]/40 rounded-lg"
+                   bg-gradient-to-r from-[#d6fb00]/40 via-[#d6fb00] to-[#d6fb00]/40 rounded-lg"
         style={{ filter: 'url(#care-grain)' }}
         aria-hidden="true"
       />

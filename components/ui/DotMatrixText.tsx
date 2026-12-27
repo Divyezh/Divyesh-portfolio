@@ -11,7 +11,13 @@ interface DotParticle {
   vy: number
 }
 
-export function DotMatrixText({ text }: { text: string }) {
+export function DotMatrixText({
+  text,
+  tone = 'dark',
+}: {
+  text: string
+  tone?: 'dark' | 'light'
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -50,14 +56,17 @@ export function DotMatrixText({ text }: { text: string }) {
       if (!oc) return
 
       oc.fillStyle = '#fff'
+      const displayFamily =
+        getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim() ||
+        'Orbitron, Inter, system-ui, sans-serif'
       // Auto-fit bold display wordmark across full viewport width
-      let fontSize = Math.round(H * 0.96)
-      oc.font = `900 ${fontSize}px Inter, system-ui, sans-serif`
+      let fontSize = Math.round(H * 0.92)
+      oc.font = `900 ${fontSize}px ${displayFamily}, Inter, system-ui, sans-serif`
       const measured = oc.measureText(text).width
       if (measured > W * 0.94) {
         fontSize = Math.floor(fontSize * ((W * 0.94) / measured))
       }
-      oc.font = `900 ${fontSize}px Inter, system-ui, sans-serif`
+      oc.font = `900 ${fontSize}px ${displayFamily}, Inter, system-ui, sans-serif`
       oc.textAlign = 'center'
       oc.textBaseline = 'middle'
       oc.fillText(text, W / 2, H / 2 + fontSize * 0.04)
@@ -80,6 +89,9 @@ export function DotMatrixText({ text }: { text: string }) {
 
     buildDots()
 
+    let inView = false
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches
+
     const renderFrame = () => {
       const baseDot = W < 640 ? 2.1 : W < 1024 ? 3.2 : 4.1
       const influenceRadius = W < 640 ? 70 : 120
@@ -89,10 +101,10 @@ export function DotMatrixText({ text }: { text: string }) {
         const d = dots[i]
         const dx = d.x - mouse.x
         const dy = d.y - mouse.y
-        const dist = reduced ? 9999 : Math.hypot(dx, dy)
+        const dist = reduced || !isFinePointer ? 9999 : Math.hypot(dx, dy)
         const ripple = Math.max(0, 1 - dist / influenceRadius)
 
-        if (!reduced) {
+        if (!reduced && isFinePointer) {
           if (dist < influenceRadius && dist > 0.01) {
             const force = ((influenceRadius - dist) / influenceRadius) * 2.4
             d.vx += (dx / dist) * force
@@ -112,24 +124,50 @@ export function DotMatrixText({ text }: { text: string }) {
         ctx.arc(d.x, d.y, r, 0, Math.PI * 2)
 
         if (ripple > 0.08) {
-          // Smooth transition from crisp white to vibrant yellow near cursor
           const yMix = Math.min(1, ripple * 1.35)
-          const rCol = Math.round(255 - (255 - 250) * yMix)
-          const gCol = Math.round(255 - (255 - 204) * yMix)
-          const bCol = Math.round(255 - (255 - 21) * yMix)
-          ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${0.82 + ripple * 0.18})`
+          if (tone === 'light') {
+            // Deep teal (#003b43) rippling to vibrant cyan-teal (#007d8c)
+            const rCol = 0
+            const gCol = Math.round(59 + (125 - 59) * yMix)
+            const bCol = Math.round(67 + (140 - 67) * yMix)
+            ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${0.88 + ripple * 0.12})`
+          } else {
+            // Soft mint-cream (#ecffb6) rippling to electric neon-lime (#d6fb00)
+            const rCol = Math.round(236 - (236 - 214) * yMix)
+            const gCol = Math.round(255 - (255 - 251) * yMix)
+            const bCol = Math.round(182 - (182 - 0) * yMix)
+            ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${0.86 + ripple * 0.14})`
+          }
         } else {
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.88)'
+          ctx.fillStyle =
+            tone === 'light' ? 'rgba(0, 59, 67, 0.92)' : 'rgba(236, 255, 182, 0.88)'
         }
         ctx.fill()
       }
 
-      if (!reduced) {
+      if (!reduced && isFinePointer && inView) {
         animationId = requestAnimationFrame(renderFrame)
+      } else {
+        animationId = 0
       }
     }
 
     renderFrame()
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries[0]?.isIntersecting ?? false
+              if (inView && !reduced && isFinePointer && animationId === 0) {
+                animationId = requestAnimationFrame(renderFrame)
+              }
+            },
+            { rootMargin: '150px 0px' }
+          )
+        : null
+
+    if (observer) observer.observe(canvas)
 
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
@@ -142,7 +180,7 @@ export function DotMatrixText({ text }: { text: string }) {
 
     const onResize = () => {
       buildDots()
-      if (reduced) renderFrame()
+      renderFrame()
     }
 
     canvas.addEventListener('mousemove', onMove, { passive: true })
@@ -151,11 +189,12 @@ export function DotMatrixText({ text }: { text: string }) {
 
     return () => {
       cancelAnimationFrame(animationId)
+      observer?.disconnect()
       canvas.removeEventListener('mousemove', onMove)
       canvas.removeEventListener('mouseleave', onLeave)
       window.removeEventListener('resize', onResize)
     }
-  }, [text])
+  }, [text, tone])
 
   return (
     <canvas

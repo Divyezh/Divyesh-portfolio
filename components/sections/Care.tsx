@@ -9,17 +9,17 @@ export default function Care() {
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section className="bg-[#0B0B0E] py-20 sm:py-28 px-5 sm:px-8 md:px-16 border-y border-white/[0.06]">
+    <section className="bg-[#00545f] min-h-[100dvh] flex flex-col justify-center py-20 sm:py-28 px-5 sm:px-8 md:px-16">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center gap-2 mb-4">
-          <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
+          <span className="w-2 h-2 rounded-full bg-[#d6fb00]" />
           <span className="font-mono text-[11px] uppercase tracking-widest text-[--mid]">
             Care &amp; Growth
           </span>
         </div>
 
-        <h2 className="font-display font-bold text-[clamp(34px,4.8vw,60px)] leading-[1.02] tracking-[-0.03em] text-white mb-12 max-w-2xl">
-          Built to stay fast, <span className="text-[#FACC15]">long after launch.</span>
+        <h2 className="font-display font-bold text-[clamp(30px,4.2vw,52px)] leading-[1.08] tracking-[0.01em] text-[#ecffb6] mb-12 max-w-2xl">
+          Built to stay fast, <span className="text-[#d6fb00]">long after launch.</span>
         </h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
@@ -29,13 +29,13 @@ export default function Care() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.7, ease: EXPO_OUT }}
-            className="rounded-3xl bg-[#111115] border border-white/10 p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-6"
+            className="rounded-3xl bg-[#002f36] border border-[#ecffb6]/15 p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-6"
           >
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-[#1C1C22] border border-white/10 font-mono text-[10px] uppercase tracking-widest text-[#FACC15] mb-4">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#00545f] border border-[#ecffb6]/15 font-mono text-[10px] uppercase tracking-widest text-[#d6fb00] mb-4">
                 Ongoing Care
               </span>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#ecffb6] leading-tight">
                 Always monitored &amp; optimised.
               </h3>
               <p className="text-[--mid] text-[14px] mt-2 leading-relaxed font-normal">
@@ -53,13 +53,13 @@ export default function Care() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.7, delay: 0.12, ease: EXPO_OUT }}
-            className="rounded-3xl bg-[#111115] text-white border border-white/10 p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-6 overflow-hidden"
+            className="rounded-3xl bg-[#002f36] text-[#ecffb6] border border-[#ecffb6]/15 p-6 sm:p-8 shadow-xl flex flex-col justify-between gap-6 overflow-hidden"
           >
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-[#FACC15]/15 border border-[#FACC15]/30 font-mono text-[10px] uppercase tracking-widest text-[#FACC15] mb-4">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#d6fb00]/15 border border-[#d6fb00]/30 font-mono text-[10px] uppercase tracking-widest text-[#d6fb00] mb-4">
                 Conversion Strategy
               </span>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#ecffb6] leading-tight">
                 Visitors turned into real leads.
               </h3>
               <p className="text-[--mid] text-[14px] mt-2 leading-relaxed font-normal">
@@ -69,7 +69,7 @@ export default function Care() {
             </div>
 
             {/* Funnel visual */}
-            <div className="relative h-52 rounded-2xl bg-[#070709] border border-white/10 p-4 flex items-center justify-between overflow-hidden">
+            <div className="relative h-52 rounded-2xl bg-[#002328] border border-[#ecffb6]/15 p-4 flex items-center justify-between overflow-hidden">
               {/* Left: incoming visitor dots */}
               <div className="flex flex-col gap-2.5 z-10">
                 {['UX', 'UI', 'SEO', 'ADS'].map((tag, i) => (
@@ -86,10 +86,10 @@ export default function Care() {
                       repeat: Infinity,
                       ease: 'easeInOut',
                     }}
-                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/10 border border-white/10"
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[#ecffb6]/10 border border-[#ecffb6]/15"
                   >
-                    <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
-                    <span className="font-mono text-[10px] text-white/85">{tag}</span>
+                    <span className="w-2 h-2 rounded-full bg-[#d6fb00]" />
+                    <span className="font-mono text-[10px] text-[#ecffb6]/90">{tag}</span>
                   </motion.div>
                 ))}
               </div>
@@ -101,21 +101,21 @@ export default function Care() {
                 preserveAspectRatio="none"
                 aria-hidden="true"
               >
-                <path d="M 70 35 Q 150 95, 200 100" stroke="#FACC15" strokeWidth="1.5" fill="none" />
-                <path d="M 70 78 Q 150 98, 200 100" stroke="#FACC15" strokeWidth="1.5" fill="none" />
-                <path d="M 70 122 Q 150 102, 200 100" stroke="#FACC15" strokeWidth="1.5" fill="none" />
-                <path d="M 70 165 Q 150 105, 200 100" stroke="#FACC15" strokeWidth="1.5" fill="none" />
-                <path d="M 200 100 Q 260 80, 330 62" stroke="#FACC15" strokeWidth="2" fill="none" />
-                <path d="M 200 100 L 330 100" stroke="#FFFFFF" strokeWidth="1.5" fill="none" />
-                <path d="M 200 100 Q 260 120, 330 138" stroke="#FACC15" strokeWidth="2" fill="none" />
+                <path d="M 70 35 Q 150 95, 200 100" stroke="#d6fb00" strokeWidth="1.5" fill="none" />
+                <path d="M 70 78 Q 150 98, 200 100" stroke="#d6fb00" strokeWidth="1.5" fill="none" />
+                <path d="M 70 122 Q 150 102, 200 100" stroke="#d6fb00" strokeWidth="1.5" fill="none" />
+                <path d="M 70 165 Q 150 105, 200 100" stroke="#d6fb00" strokeWidth="1.5" fill="none" />
+                <path d="M 200 100 Q 260 80, 330 62" stroke="#d6fb00" strokeWidth="2" fill="none" />
+                <path d="M 200 100 L 330 100" stroke="#ecffb6" strokeWidth="1.5" fill="none" />
+                <path d="M 200 100 Q 260 120, 330 138" stroke="#d6fb00" strokeWidth="2" fill="none" />
               </svg>
 
               <motion.div
                 animate={shouldReduceMotion ? undefined : { scale: [1, 1.06, 1] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative z-10 w-14 h-14 rounded-full bg-[#070709] border-2 border-[#FACC15] flex items-center justify-center shadow-[0_0_30px_rgba(250,204,21,0.35)]"
+                className="relative z-10 w-14 h-14 rounded-full bg-[#003b43] border-2 border-[#d6fb00] flex items-center justify-center shadow-[0_0_30px_rgba(214,251,0,0.35)]"
               >
-                <span className="font-mono font-bold text-xs text-[#FACC15]">DS</span>
+                <span className="font-mono font-bold text-xs text-[#d6fb00]">DS</span>
               </motion.div>
 
               {/* Right: New lead pills */}
@@ -134,7 +134,7 @@ export default function Care() {
                       repeat: Infinity,
                       ease: 'easeInOut',
                     }}
-                    className="px-3 py-1.5 rounded-full bg-[#FACC15] text-[#070709] font-mono font-bold text-[10px] whitespace-nowrap shadow-md"
+                    className="px-3 py-1.5 rounded-full bg-[#d6fb00] text-[#003b43] font-mono font-bold text-[10px] whitespace-nowrap shadow-md"
                   >
                     {lead}
                   </motion.div>

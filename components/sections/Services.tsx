@@ -11,7 +11,7 @@ import { EXPO_OUT } from '@/lib/motion'
 
 const ServicePreviewCanvas = dynamic(() => import('./ServicePreviewCanvas'), {
   ssr: false,
-  loading: () => <div className="w-full h-full rounded-xl bg-[#111115]" />,
+  loading: () => <div className="w-full h-full rounded-xl bg-[#003b43]" />,
 })
 
 const SERVICES = [
@@ -79,7 +79,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[--bg] py-20 sm:py-28 px-5 sm:px-8 md:px-16 border-t border-white/[0.07]"
+      className="relative bg-[--bg] min-h-[100dvh] flex flex-col justify-center py-20 sm:py-28 px-5 sm:px-8 md:px-16"
     >
       <CursorBubble label="View" active={hoveringRow} />
 
@@ -88,12 +88,12 @@ export default function Services() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <BrandMark size={16} color="#FACC15" />
+              <BrandMark size={16} color="#d6fb00" />
               <span className="font-mono text-[11px] uppercase tracking-widest text-[--mid]">
                 Services
               </span>
             </div>
-            <h2 className="font-display font-bold text-[clamp(36px,5vw,62px)] leading-[1.02] tracking-[-0.03em] text-white">
+            <h2 className="font-display font-bold text-[clamp(32px,4.4vw,54px)] leading-[1.08] tracking-[0.01em] text-[#ecffb6]">
               One developer. One process.
               <br />
               From idea to launch.
@@ -108,7 +108,7 @@ export default function Services() {
             <Button
               variant="text-link"
               onClick={scrollToProcess}
-              className="text-[#FACC15] after:bg-[#FACC15] font-semibold"
+              className="text-[#d6fb00] after:bg-[#d6fb00] font-semibold"
             >
               Explore process →
             </Button>
@@ -117,7 +117,7 @@ export default function Services() {
 
         {/* Rows */}
         <div
-          className="relative divide-y divide-white/10 border-y border-white/10"
+          className="relative divide-y divide-[#ecffb6]/12 border-y border-[#ecffb6]/12"
           onMouseEnter={() => setHoveringRow(true)}
           onMouseLeave={() => setHoveringRow(false)}
         >
@@ -134,7 +134,7 @@ export default function Services() {
                 <div className="lg:col-span-5 flex items-start gap-6 sm:gap-10">
                   <span
                     className={`font-mono text-xs pt-2 transition-colors duration-300 ${
-                      isActive ? 'text-[#FACC15] font-bold' : 'text-zinc-600'
+                      isActive ? 'text-[#d6fb00] font-bold' : 'text-[#ecffb6]/40'
                     }`}
                   >
                     {service.n}
@@ -142,8 +142,8 @@ export default function Services() {
 
                   <div>
                     <h3
-                      className={`font-display font-bold text-[clamp(30px,4.2vw,52px)] leading-[1.05] tracking-[-0.03em] transition-colors duration-300 ${
-                        isActive ? 'text-white' : 'text-zinc-600 group-hover:text-white'
+                      className={`font-display font-bold text-[clamp(26px,3.6vw,44px)] leading-[1.1] tracking-[0.01em] transition-colors duration-300 ${
+                        isActive ? 'text-[#ecffb6]' : 'text-[#ecffb6]/45 group-hover:text-[#ecffb6]'
                       }`}
                     >
                       {service.title}
@@ -165,7 +165,7 @@ export default function Services() {
                         animate={{ opacity: 1, scale: 1, rotate: -3, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 8 }}
                         transition={{ duration: 0.35, ease: EXPO_OUT }}
-                        className="w-52 h-32 rounded-2xl overflow-hidden shadow-2xl border border-white/15 bg-[#111115]"
+                        className="w-52 h-32 rounded-2xl overflow-hidden shadow-2xl border border-[#ecffb6]/20 bg-[#003b43]"
                       >
                         <ServicePreviewCanvas index={idx} />
                       </motion.div>
@@ -185,8 +185,8 @@ export default function Services() {
                           key={tag.label}
                           className={`px-3 py-1 rounded-full text-[11px] font-medium ${
                             tag.highlight
-                              ? 'bg-[#FACC15] text-[#070709] font-bold'
-                              : 'bg-[#16161B] border border-white/10 text-zinc-300'
+                              ? 'bg-[#d6fb00] text-[#003b43] font-bold'
+                              : 'bg-[#003b43] border border-[#ecffb6]/15 text-[#ecffb6]/90'
                           }`}
                         >
                           {tag.label}
@@ -198,8 +198,8 @@ export default function Services() {
                   <span
                     className={`w-12 h-12 rounded-full flex items-center justify-center text-base font-bold transition-all duration-300 shrink-0 ${
                       isActive
-                        ? 'bg-[#FACC15] text-[#070709] -rotate-45 shadow-[0_0_24px_rgba(250,204,21,0.3)]'
-                        : 'bg-transparent border border-white/15 text-white'
+                        ? 'bg-[#d6fb00] text-[#003b43] -rotate-45 shadow-[0_0_24px_rgba(214,251,0,0.3)]'
+                        : 'bg-transparent border border-[#ecffb6]/20 text-[#ecffb6]'
                     }`}
                   >
                     →

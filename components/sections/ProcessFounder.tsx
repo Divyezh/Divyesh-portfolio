@@ -60,19 +60,12 @@ export default function ProcessFounder() {
 
     const { ScrollTrigger } = ensureScrollTrigger()
 
-    if (reduced) {
-      setProgress(1)
-      const onResizeStatic = () => measureGeometry()
-      window.addEventListener('resize', onResizeStatic, { passive: true })
-      return () => window.removeEventListener('resize', onResizeStatic)
-    }
-
-    // ONE continuous ScrollTrigger across tall Process + Founder (zero pin lag!)
+    // ONE continuous ScrollTrigger across Process + Founder
     const trigger = ScrollTrigger.create({
       trigger: '#process-section',
-      start: 'top 62%',
-      end: 'bottom 42%',
-      scrub: 0.75,
+      start: 'top 78%',
+      end: 'bottom 52%',
+      scrub: 0.65,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         setProgress(self.progress)
@@ -82,13 +75,50 @@ export default function ProcessFounder() {
       },
     })
 
-    const onResize = () => {
+    // Refresh once dynamic sections & images settle
+    const settleTimer = window.setTimeout(() => {
+      measureGeometry()
+      ScrollTrigger.refresh()
+    }, 350)
+
+    const onLoad = () => {
       measureGeometry()
       ScrollTrigger.refresh()
     }
 
+    let lastW = window.innerWidth
+    const onResize = () => {
+      const nextW = window.innerWidth
+      // Ignore vertical mobile address-bar height changes to prevent ScrollTrigger scroll jank
+      if (Math.abs(nextW - lastW) < 4) return
+      lastW = nextW
+      measureGeometry()
+      ScrollTrigger.refresh()
+    }
+
+    let resizeRaf = 0
+    const procObserver =
+      typeof ResizeObserver !== 'undefined' && processRef.current
+        ? new ResizeObserver(() => {
+            cancelAnimationFrame(resizeRaf)
+            resizeRaf = requestAnimationFrame(() => {
+              measureGeometry()
+              ScrollTrigger.refresh()
+            })
+          })
+        : null
+
+    if (procObserver && processRef.current) {
+      procObserver.observe(processRef.current)
+    }
+
+    window.addEventListener('load', onLoad)
     window.addEventListener('resize', onResize, { passive: true })
     return () => {
+      window.clearTimeout(settleTimer)
+      cancelAnimationFrame(resizeRaf)
+      procObserver?.disconnect()
+      window.removeEventListener('load', onLoad)
       window.removeEventListener('resize', onResize)
       trigger.kill()
     }
